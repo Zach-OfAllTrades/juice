@@ -61,8 +61,25 @@
   color: var(--juice-color-danger);
 }
 
+/* Compact: for stats nested in another card or a narrow column. */
+.juice-stat-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--juice-space-3);
+}
+.juice-stat-grid--compact .juice-stat-card {
+  padding: var(--juice-space-3) var(--juice-space-4);
+  border-radius: var(--juice-radius-lg);
+}
+.juice-stat-grid--compact .juice-stat-card__label {
+  font-size: var(--juice-text-xs);
+  margin-bottom: var(--juice-space-1);
+}
+.juice-stat-grid--compact .juice-stat-card__value {
+  font-size: var(--juice-text-lg);
+}
+
 @media (max-width: 768px) {
-  .juice-stat-grid {
+  .juice-stat-grid:not(.juice-stat-grid--compact) {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--juice-space-4);
   }
