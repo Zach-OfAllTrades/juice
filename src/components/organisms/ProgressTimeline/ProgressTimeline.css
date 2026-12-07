@@ -1,0 +1,104 @@
+.juice-progress-timeline {
+  font-family: var(--juice-font-sans);
+  overflow-x: auto;
+}
+
+.juice-progress-timeline svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-pt-grid {
+  stroke: var(--juice-chart-grid);
+}
+
+.juice-pt-axis {
+  font-size: 11px;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-pt-now {
+  stroke: var(--juice-color-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.juice-pt-now-label {
+  font-size: 11px;
+  fill: var(--juice-color-text);
+}
+
+/* Labels are HTML (in a foreignObject) so long goal names wrap and truncate. */
+.juice-pt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  overflow: hidden;
+}
+.juice-pt-label {
+  font-size: var(--juice-text-sm);
+  color: var(--juice-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.juice-pt-sublabel {
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-subtle);
+}
+.juice-pt-status {
+  font-size: var(--juice-text-xs);
+  font-weight: var(--juice-weight-semibold);
+  color: var(--juice-color-text);
+}
+
+/* The frame sets `color` to the track color. */
+.juice-pt-track,
+.juice-pt-fill {
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.juice-pt-track {
+  stroke: var(--juice-chart-grid);
+}
+.juice-pt-fill {
+  stroke: currentColor;
+}
+
+.juice-pt-projection line,
+.juice-pt-projection circle {
+  fill: var(--juice-color-surface);
+  stroke: var(--juice-color-text-subtle);
+  stroke-width: 1.5;
+}
+.juice-pt-projection line {
+  stroke-dasharray: 3 3;
+}
+.juice-pt-projection text {
+  font-size: 11px;
+  fill: var(--juice-color-text-subtle);
+}
+
+.juice-pt-milestone {
+  fill: var(--juice-color-surface);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+.juice-pt-milestone--reached {
+  fill: currentColor;
+}
+.juice-pt-milestone:focus {
+  outline: none;
+}
+.juice-pt-milestone:focus-visible {
+  stroke: var(--juice-color-text);
+  stroke-width: 2.5;
+}
+
+.juice-pt-spark {
+  fill: currentColor;
+}
