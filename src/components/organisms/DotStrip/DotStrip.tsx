@@ -1,0 +1,173 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
+import './DotStrip.css';
+
+/**
+ * How one occurrence is drawn:
+ * `filled` (happened), `open` (didn't happen), `dashed` (pending), `void` (deliberately
+ * skipped, a small neutral dot) and `future` (not yet due, a faint ring).
+ */
+export type DotState = 'filled' | 'open' | 'dashed' | 'void' | 'future';
+
+export interface DotStripCell {
+  state: DotState;
+  /** Tooltip text and accessible name */
+  label: string;
+}
+
+export interface DotStripRow {
+  id: string | number;
+  label: ReactNode;
+  sublabel?: ReactNode;
+  /** Headline number at the end of the row, e.g. a rate */
+  value?: ReactNode;
+  /** Secondary text after the value, e.g. a count */
+  meta?: ReactNode;
+  color: string;
+  /** One entry per column; null where the row has no occurrence */
+  cells: (DotStripCell | null)[];
+}
+
+export interface DotStripProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  rows: DotStripRow[];
+  /** Labels over chosen columns (e.g. the start of each week), with a faint divider */
+  columnLabels?: { column: number; label: string }[];
+  /** Column to shade, e.g. today */
+  highlightColumn?: number;
+  /** Width of one column in px (default 17) */
+  cellSize?: number;
+  /** Accessible name for the whole chart */
+  ariaLabel: string;
+}
+
+const RADIUS: Record<DotState, number> = {
+  filled: 5.5,
+  open: 4.5,
+  dashed: 4.5,
+  void: 2.2,
+  future: 3.5,
+};
+const ROW_HEIGHT = 34;
+
+type Hovered = { row: DotStripRow; col: number; cell: DotStripCell };
+
+/**
+ * DotStrip — one row per series, one dot per period, so a run of hits and misses reads at a
+ * glance. The dot's style carries the outcome; the row color carries identity.
+ *
+ * @example
+ * ```tsx
+ * <DotStrip
+ *   ariaLabel="Weekly routines"
+ *   rows={[{ id: 1, label: 'Stretch', value: '80%', color: 'var(--juice-chart-cat-3)',
+ *     cells: [{ state: 'filled', label: 'Mon: done' }, null, { state: 'open', label: 'Wed: missed' }] }]}
+ * />
+ * ```
+ */
+export function DotStrip({
+  rows,
+  columnLabels = [],
+  highlightColumn,
+  cellSize = 17,
+  ariaLabel,
+  className = '',
+  ...props
+}: DotStripProps) {
+  const { frameProps, bind, hover, isActive } = useChartHover<Hovered>({
+    getKey: (h) => `${h.row.id}:${h.col}`,
+  });
+  const columns = Math.max(0, ...rows.map((r) => r.cells.length));
+  const width = columns * cellSize;
+  const cx = (col: number) => col * cellSize + cellSize / 2;
+
+  const guides = (height: number) => (
+    <>
+      {highlightColumn !== undefined && (
+        <rect
+          className="juice-dotstrip-highlight"
+          x={highlightColumn * cellSize}
+          width={cellSize}
+          height={height}
+        />
+      )}
+      {columnLabels.map((c) => (
+        <line
+          key={c.column}
+          className="juice-dotstrip-divider"
+          x1={c.column * cellSize}
+          x2={c.column * cellSize}
+          y1={0}
+          y2={height}
+        />
+      ))}
+    </>
+  );
+
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a <fieldset> would imply form controls; role="group" just names the chart around its focusable dots
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      {...frameProps}
+      className={[frameProps.className, 'juice-dotstrip', className].filter(Boolean).join(' ')}
+      {...props}
+    >
+      <div
+        className="juice-dotstrip-grid"
+        style={{ gridTemplateColumns: `minmax(0, max-content) ${width}px auto auto` }}
+      >
+        <span />
+        <svg width={width} height={18} aria-hidden="true" className="juice-dotstrip-header">
+          {columnLabels.map((c) => (
+            <text key={c.column} x={c.column * cellSize + 3} y={12}>
+              {c.label}
+            </text>
+          ))}
+        </svg>
+        <span />
+        <span />
+
+        {rows.map((row) => (
+          <div key={row.id} className="juice-dotstrip-row" style={{ display: 'contents' }}>
+            <span className="juice-dotstrip-label">
+              <span className="juice-dotstrip-name">{row.label}</span>
+              {row.sublabel && <span className="juice-dotstrip-sublabel">{row.sublabel}</span>}
+            </span>
+            {/* biome-ignore lint/a11y/noSvgWithoutTitle: each dot carries its own accessible name; a <title> would add a native tooltip on top of ChartTooltip */}
+            <svg width={width} height={ROW_HEIGHT} className="juice-dotstrip-dots">
+              {guides(ROW_HEIGHT)}
+              {row.cells
+                .map((cell, col) => ({ cell, col, key: `${row.id}:${col}` }))
+                .map(({ cell, col, key }) => {
+                  if (!cell) return null;
+                  const h: Hovered = { row, col, cell };
+                  const active = isActive(h);
+                  const r = RADIUS[cell.state] + (active ? 1.5 : 0);
+                  return (
+                    <g
+                      key={key}
+                      className={`juice-dotstrip-dot juice-dotstrip-dot--${cell.state}`}
+                      style={{ color: row.color }}
+                    >
+                      <circle cx={cx(col)} cy={ROW_HEIGHT / 2} r={r} />
+                      <circle
+                        className="juice-dotstrip-hit"
+                        cx={cx(col)}
+                        cy={ROW_HEIGHT / 2}
+                        r={cellSize / 2}
+                        aria-label={cell.label}
+                        {...bind(h)}
+                      />
+                    </g>
+                  );
+                })}
+            </svg>
+            <span className="juice-dotstrip-value">{row.value}</span>
+            <span className="juice-dotstrip-meta">{row.meta}</span>
+          </div>
+        ))}
+      </div>
+      <ChartTooltip hover={hover} render={(h) => h.cell.label} />
+    </div>
+  );
+}

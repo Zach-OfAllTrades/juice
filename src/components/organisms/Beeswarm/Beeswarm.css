@@ -1,0 +1,40 @@
+.juice-beeswarm {
+  font-family: var(--juice-font-sans);
+}
+
+.juice-beeswarm svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-beeswarm-band {
+  fill: var(--juice-color-bg-subtle);
+}
+
+.juice-beeswarm-axis {
+  font-size: 11px;
+  fill: var(--juice-color-text-muted);
+}
+
+/* The surface-colored stroke is the ring that separates touching dots. */
+.juice-beeswarm-dot {
+  stroke: var(--juice-color-surface);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: stroke var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-beeswarm-dot:focus {
+  outline: none;
+}
+.juice-beeswarm-dot--active,
+.juice-beeswarm-dot:focus-visible {
+  stroke: var(--juice-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-beeswarm-dot {
+    transition: none;
+  }
+}

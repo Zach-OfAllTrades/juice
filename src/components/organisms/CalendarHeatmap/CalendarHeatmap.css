@@ -1,0 +1,100 @@
+.juice-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--juice-space-2);
+  font-family: var(--juice-font-sans);
+}
+
+.juice-heatmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-heatmap-axis {
+  font-size: 11px;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-heatmap-cell {
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: stroke var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-heatmap-cell:focus {
+  outline: none;
+}
+.juice-heatmap-cell--step-1 {
+  fill: var(--juice-chart-seq-1);
+}
+.juice-heatmap-cell--step-2 {
+  fill: var(--juice-chart-seq-2);
+}
+.juice-heatmap-cell--step-3 {
+  fill: var(--juice-chart-seq-3);
+}
+.juice-heatmap-cell--step-4 {
+  fill: var(--juice-chart-seq-4);
+}
+.juice-heatmap-cell--step-5 {
+  fill: var(--juice-chart-seq-5);
+}
+.juice-heatmap-cell--empty {
+  fill: var(--juice-chart-grid);
+}
+.juice-heatmap-cell--future {
+  fill: none;
+  stroke: var(--juice-chart-grid);
+  stroke-width: 1;
+  cursor: default;
+}
+.juice-heatmap-cell--active,
+.juice-heatmap-cell:focus-visible {
+  stroke: var(--juice-color-text-subtle);
+}
+.juice-heatmap-cell--highlight {
+  stroke: var(--juice-color-text);
+}
+
+.juice-heatmap-mark {
+  fill: var(--juice-color-text);
+  stroke: var(--juice-color-surface);
+  pointer-events: none;
+}
+
+.juice-heatmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--juice-space-1);
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-muted);
+}
+
+.juice-heatmap-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.juice-heatmap-legend-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--juice-space-1);
+  margin-left: var(--juice-space-3);
+}
+
+.juice-heatmap-legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--juice-radius-full);
+  background: var(--juice-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-heatmap-cell {
+    transition: none;
+  }
+}

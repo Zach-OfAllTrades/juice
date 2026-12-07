@@ -1,0 +1,105 @@
+.juice-dotstrip {
+  font-family: var(--juice-font-sans);
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+}
+
+.juice-dotstrip-grid {
+  display: grid;
+  align-items: center;
+  column-gap: var(--juice-space-4);
+  width: max-content;
+  min-width: 100%;
+}
+
+.juice-dotstrip svg {
+  display: block;
+  overflow: visible;
+}
+
+.juice-dotstrip-header text {
+  font-size: 11px;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-dotstrip-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.juice-dotstrip-name {
+  font-size: var(--juice-text-sm);
+  color: var(--juice-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.juice-dotstrip-sublabel {
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-muted);
+}
+
+.juice-dotstrip-value {
+  font-size: var(--juice-text-base);
+  font-weight: var(--juice-weight-semibold);
+  color: var(--juice-color-text);
+  text-align: right;
+}
+
+.juice-dotstrip-meta {
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-muted);
+}
+
+.juice-dotstrip-highlight {
+  fill: var(--juice-color-bg-muted);
+}
+
+.juice-dotstrip-divider {
+  stroke: var(--juice-chart-grid);
+}
+
+/* Each dot's group sets `color` to its row color. */
+.juice-dotstrip-dot circle:first-child {
+  transition: r var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-dotstrip-dot--filled circle:first-child {
+  fill: currentColor;
+}
+.juice-dotstrip-dot--open circle:first-child,
+.juice-dotstrip-dot--dashed circle:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.juice-dotstrip-dot--dashed circle:first-child {
+  stroke-dasharray: 2 2;
+}
+.juice-dotstrip-dot--void circle:first-child {
+  fill: var(--juice-color-text-subtle);
+}
+.juice-dotstrip-dot--future circle:first-child {
+  fill: none;
+  stroke: var(--juice-color-border-strong);
+  stroke-width: 1.5;
+}
+
+.juice-dotstrip-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.juice-dotstrip-hit:focus {
+  outline: none;
+}
+.juice-dotstrip-hit:focus-visible {
+  stroke: var(--juice-color-focus-ring);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-dotstrip-dot circle:first-child {
+    transition: none;
+  }
+}

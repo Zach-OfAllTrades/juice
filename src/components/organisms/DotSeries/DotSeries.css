@@ -1,0 +1,52 @@
+.juice-dotseries {
+  font-family: var(--juice-font-sans);
+}
+
+.juice-dotseries svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-dotseries-grid {
+  stroke: var(--juice-chart-grid);
+}
+
+.juice-dotseries-axis {
+  font-size: 11px;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-dotseries-average {
+  fill: none;
+  stroke: var(--juice-color-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The frame sets `color` to the series color. */
+.juice-dotseries-dot {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-dotseries-dot--hollow {
+  fill: var(--juice-color-surface);
+}
+.juice-dotseries-dot--active,
+.juice-dotseries-dot:focus-visible {
+  r: 6;
+}
+.juice-dotseries-dot:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-dotseries-dot {
+    transition: none;
+  }
+}
