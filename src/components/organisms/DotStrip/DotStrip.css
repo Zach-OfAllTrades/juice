@@ -8,6 +8,9 @@
   display: grid;
   align-items: center;
   column-gap: var(--juice-space-4);
+  /* Keep the value columns next to the dots instead of spreading spare
+     width into them when the strip is narrower than its container. */
+  justify-content: start;
   width: max-content;
   min-width: 100%;
 }
