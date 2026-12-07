@@ -5,6 +5,8 @@ const meta = {
   title: 'Molecules/StatGrid',
   component: StatGrid,
   tags: ['autodocs'],
+  // Stories compose their own children in `render`; this only satisfies the required prop.
+  args: { children: null },
 } satisfies Meta<typeof StatGrid>;
 
 export default meta;

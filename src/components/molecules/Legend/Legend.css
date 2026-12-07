@@ -1,0 +1,139 @@
+.juice-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--juice-space-2);
+  font-family: var(--juice-font-sans);
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-subtle);
+}
+
+.juice-legend-title {
+  font-size: var(--juice-text-xs);
+  font-weight: var(--juice-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--juice-color-text-subtle);
+}
+
+.juice-legend-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--juice-space-2);
+  width: 100%;
+  padding: var(--juice-space-1) 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: var(--juice-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--juice-color-text-subtle);
+  cursor: pointer;
+}
+
+.juice-legend-toggle:hover {
+  color: var(--juice-color-text);
+}
+
+.juice-legend-toggle:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--juice-radius-sm);
+}
+
+.juice-legend-chevron {
+  flex-shrink: 0;
+  transition: transform var(--juice-duration-base) var(--juice-easing-standard);
+}
+
+.juice-legend--open .juice-legend-chevron {
+  transform: rotate(180deg);
+}
+
+/* Collapse by animating the row from 0fr to 1fr: a height transition that works with
+   content of any height, which `height: auto` can't do. */
+.juice-legend-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.juice-legend--collapsible .juice-legend-body {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--juice-duration-slow) var(--juice-easing-standard), opacity
+    var(--juice-duration-base) var(--juice-easing-standard);
+}
+
+.juice-legend--collapsible.juice-legend--open .juice-legend-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.juice-legend-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--juice-space-2);
+}
+
+.juice-legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.juice-legend-list--inline {
+  flex-wrap: wrap;
+  gap: var(--juice-space-2) var(--juice-space-4);
+}
+
+.juice-legend-list--stacked {
+  flex-direction: column;
+  gap: var(--juice-space-2);
+}
+
+.juice-legend-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--juice-space-2);
+}
+
+.juice-legend-swatch {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.juice-legend-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.juice-legend-list--inline .juice-legend-text {
+  flex-direction: row;
+  gap: var(--juice-space-1);
+}
+
+.juice-legend-label {
+  color: var(--juice-color-text);
+}
+
+.juice-legend-hint {
+  color: var(--juice-color-text-muted);
+}
+
+.juice-legend-footer {
+  color: var(--juice-color-text-muted);
+  line-height: var(--juice-leading-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-legend-chevron,
+  .juice-legend--collapsible .juice-legend-body {
+    transition: none;
+  }
+}

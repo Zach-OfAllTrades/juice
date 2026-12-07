@@ -1,0 +1,39 @@
+/* The frame is the positioning context for the tooltip. */
+.juice-chart-frame {
+  position: relative;
+}
+
+.juice-chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: var(--juice-space-2) var(--juice-space-3);
+  background-color: var(--juice-color-surface-raised);
+  color: var(--juice-color-text);
+  border: 1px solid var(--juice-color-border);
+  border-radius: var(--juice-radius-md);
+  box-shadow: var(--juice-shadow-lg);
+  font-family: var(--juice-font-sans);
+  font-size: var(--juice-text-sm);
+  line-height: var(--juice-leading-normal);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: var(--juice-z-tooltip);
+  animation: juice-chart-tooltip-in var(--juice-duration-fast) var(--juice-easing-standard);
+}
+
+@keyframes juice-chart-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Marks bound with useChartHover are focusable; give them a visible ring. */
+.juice-chart-frame [tabindex]:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+}

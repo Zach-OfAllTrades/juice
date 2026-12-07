@@ -68,6 +68,31 @@
   /* ── Color: Focus ring ──────────────────────────────────────── */
   --juice-color-focus-ring: hsl(230 85% 60% / 0.5);
 
+  /* ── Color: Charts ──────────────────────────────────────────── */
+  /* Categorical slots, assigned to series in this fixed order and never
+     cycled: a 7th series folds into "Other" instead of a generated hue. The
+     order is what keeps adjacent slots apart under color-vision deficiency,
+     so don't reorder. Validated as a set against a white surface; slots 3-5
+     sit under 3:1 there, so charts using them must also label marks directly
+     or offer a table view. */
+  --juice-chart-cat-1: #2a78d6;
+  --juice-chart-cat-2: #eb6834;
+  --juice-chart-cat-3: #1baf7a;
+  --juice-chart-cat-4: #eda100;
+  --juice-chart-cat-5: #e87ba4;
+  --juice-chart-cat-6: #008300;
+  /* Sequential ramp, one hue: step 1 is the smallest value (closest to the
+     surface), step 5 the largest. */
+  --juice-chart-seq-1: #b7d3f6;
+  --juice-chart-seq-2: #6da7ec;
+  --juice-chart-seq-3: #3987e5;
+  --juice-chart-seq-4: #256abf;
+  --juice-chart-seq-5: #184f95;
+  /* Fill for a mark that explicitly isn't happening (cancelled, skipped). */
+  --juice-chart-void: hsl(220 13% 82%);
+  /* Gridlines, axes and empty cells: recessive, never louder than the data. */
+  --juice-chart-grid: hsl(220 13% 90%);
+
   /* ── Spacing scale ──────────────────────────────────────────── */
   --juice-space-1: 0.25rem; /* 4px  */
   --juice-space-2: 0.5rem; /* 8px  */
@@ -156,6 +181,20 @@
   --juice-color-text: hsl(220 14% 95%);
   --juice-color-text-subtle: hsl(220 9% 64%);
   --juice-color-text-muted: hsl(220 9% 46%);
+
+  --juice-chart-cat-1: #3987e5;
+  --juice-chart-cat-2: #d95926;
+  --juice-chart-cat-3: #199e70;
+  --juice-chart-cat-4: #c98500;
+  --juice-chart-cat-5: #d55181;
+  --juice-chart-cat-6: #008300;
+  --juice-chart-seq-1: #184f95;
+  --juice-chart-seq-2: #256abf;
+  --juice-chart-seq-3: #3987e5;
+  --juice-chart-seq-4: #6da7ec;
+  --juice-chart-seq-5: #b7d3f6;
+  --juice-chart-void: hsl(222 22% 22%);
+  --juice-chart-grid: hsl(220 13% 20%);
 
   --juice-shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
   --juice-shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
