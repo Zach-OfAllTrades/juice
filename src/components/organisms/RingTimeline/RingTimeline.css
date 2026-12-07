@@ -1,0 +1,250 @@
+.juice-ring {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  font-family: var(--juice-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.juice-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Scale and rotate about the ring's center, in viewBox units. */
+.juice-ring-block,
+.juice-ring-hand {
+  transform-origin: 260px 260px;
+  transform-box: view-box;
+}
+
+/* ── Blocks ─────────────────────────────────────────────────── */
+/* Each block sets `color` to its item color; the parts below read it via currentColor. */
+.juice-ring-block {
+  transition: transform var(--juice-duration-base) var(--juice-easing-standard);
+}
+
+.juice-ring-fill,
+.juice-ring-outline {
+  stroke-linejoin: round;
+  transition: fill var(--juice-duration-base) var(--juice-easing-standard), fill-opacity
+    var(--juice-duration-base) var(--juice-easing-standard), stroke var(--juice-duration-base)
+    var(--juice-easing-standard), stroke-width var(--juice-duration-base)
+    var(--juice-easing-standard);
+}
+
+/* The fill's surface-colored stroke is the 2px gap between neighbouring blocks. */
+.juice-ring-fill {
+  fill: currentColor;
+  stroke: var(--juice-color-surface);
+  stroke-width: 2.5;
+  cursor: pointer;
+}
+
+.juice-ring-outline {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.juice-ring-block--faint .juice-ring-fill {
+  fill-opacity: 0.3;
+}
+.juice-ring-block--outline .juice-ring-fill {
+  fill-opacity: 0.08;
+}
+.juice-ring-block--hatched .juice-ring-fill {
+  fill-opacity: 0.14;
+}
+.juice-ring-block--faint .juice-ring-outline,
+.juice-ring-block--outline .juice-ring-outline,
+.juice-ring-block--hatched .juice-ring-outline {
+  stroke: currentColor;
+}
+.juice-ring-block--void .juice-ring-fill {
+  fill: var(--juice-chart-void);
+}
+
+.juice-ring-block--ringed .juice-ring-outline {
+  stroke: var(--juice-color-text);
+  stroke-width: 2;
+}
+
+.juice-ring-fill:focus {
+  outline: none;
+}
+
+.juice-ring-hatch {
+  pointer-events: none;
+}
+
+.juice-ring-hatch-line {
+  fill: var(--juice-color-text-subtle);
+}
+
+.juice-ring-strike {
+  fill: none;
+  stroke: var(--juice-color-text-subtle);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.juice-ring-check {
+  fill: none;
+  stroke: var(--juice-color-surface);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* ── Scale ──────────────────────────────────────────────────── */
+.juice-ring-tick {
+  stroke: var(--juice-color-border-strong);
+  stroke-width: 1.5;
+}
+
+.juice-ring-tick-label,
+.juice-ring-gap-label {
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: var(--juice-color-text-subtle);
+}
+
+.juice-ring-gap-label {
+  font-size: 12px;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-ring-elapsed,
+.juice-ring-remaining {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.juice-ring-elapsed {
+  stroke: var(--juice-color-text-muted);
+}
+.juice-ring-remaining {
+  stroke: var(--juice-color-border-strong);
+  stroke-dasharray: 2 5;
+}
+
+/* ── Inner track ────────────────────────────────────────────── */
+.juice-ring-track {
+  fill: none;
+  stroke-width: 8;
+  stroke-dasharray: 6 4;
+  cursor: pointer;
+  transition: stroke-opacity var(--juice-duration-base) var(--juice-easing-standard), stroke-width
+    var(--juice-duration-base) var(--juice-easing-standard);
+}
+.juice-ring-track--faint {
+  stroke-opacity: 0.45;
+}
+.juice-ring-track--focused {
+  stroke-opacity: 1;
+  stroke-width: 11;
+}
+.juice-ring-track:focus {
+  outline: none;
+}
+
+/* ── Overflow badge ─────────────────────────────────────────── */
+.juice-ring-badge {
+  cursor: pointer;
+}
+.juice-ring-badge circle {
+  fill: var(--juice-color-surface-raised);
+  stroke: var(--juice-color-text-muted);
+  stroke-width: 1.5;
+  transition: stroke var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-ring-badge--focused circle {
+  stroke: var(--juice-color-text);
+}
+.juice-ring-badge text {
+  font-size: 11px;
+  font-weight: var(--juice-weight-semibold);
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--juice-color-text);
+  pointer-events: none;
+}
+.juice-ring-badge:focus {
+  outline: none;
+}
+
+/* SVG elements draw focus as a thicker outline instead of a CSS outline ring. */
+.juice-ring-fill:focus-visible ~ .juice-ring-outline,
+.juice-ring-badge:focus-visible circle {
+  stroke: var(--juice-color-text);
+  stroke-width: 2.5;
+}
+.juice-ring-track:focus-visible {
+  stroke-opacity: 1;
+  stroke-width: 11;
+}
+
+/* ── Hand ───────────────────────────────────────────────────── */
+.juice-ring-hand {
+  pointer-events: none;
+  transition: transform var(--juice-duration-slow) var(--juice-easing-standard);
+}
+.juice-ring-hand line {
+  stroke: var(--juice-color-text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.juice-ring-hand circle {
+  fill: var(--juice-color-text);
+  stroke: var(--juice-color-surface);
+  stroke-width: 2;
+}
+
+/* ── Center ─────────────────────────────────────────────────── */
+.juice-ring-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 48%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  color: var(--juice-color-text);
+  pointer-events: none;
+}
+
+.juice-ring-center-inner {
+  width: 100%;
+  animation: juice-ring-center-in var(--juice-duration-base) var(--juice-easing-decelerate) both;
+}
+
+@keyframes juice-ring-center-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-ring-block,
+  .juice-ring-hand,
+  .juice-ring-fill,
+  .juice-ring-outline,
+  .juice-ring-track {
+    transition: none;
+  }
+  .juice-ring-center-inner {
+    animation: none;
+  }
+}
