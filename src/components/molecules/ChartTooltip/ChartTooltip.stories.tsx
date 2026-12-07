@@ -28,7 +28,14 @@ function BarChart() {
   const { frameProps, bind, hover, isActive } = useChartHover<Bar>();
   return (
     <div {...frameProps} style={{ width: 420 }}>
-      <svg viewBox="0 0 420 160" width="420" height="160" role="img" aria-label="Value by day">
+      <svg
+        viewBox="0 0 420 160"
+        width="420"
+        height="160"
+        role="img"
+        aria-label="Value by day"
+        style={{ fontFamily: 'var(--juice-font-sans)' }}
+      >
         <line x1="0" y1="140" x2="420" y2="140" stroke="var(--juice-chart-grid)" />
         {BARS.map((b, i) => {
           const h = b.value * 1.3;
