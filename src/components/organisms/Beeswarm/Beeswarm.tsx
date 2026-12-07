@@ -40,13 +40,15 @@ const radiusFor = (p: BeeswarmPoint) => (p.size === undefined ? 6 : 5 + Math.sqr
 
 /**
  * Packs dots along a center line: biggest first, each moved up or down in small steps until it
- * no longer touches a placed dot. Deterministic, so the layout is stable across renders.
+ * no longer touches a placed dot, staying within `halfHeight` of the line (dot edge included).
+ * Deterministic, so the layout is stable across renders. A dot with no free spot left stays on
+ * the center line.
  */
 export function packBeeswarm(
   points: readonly BeeswarmPoint[],
   x: (v: number) => number,
   centerY: number,
-  maxOffset: number
+  halfHeight: number
 ) {
   const placed: { point: BeeswarmPoint; x: number; y: number; r: number }[] = [];
   const order = [...points].sort((a, b) => (b.size ?? 0) - (a.size ?? 0));
@@ -54,7 +56,7 @@ export function packBeeswarm(
     const r = radiusFor(point);
     const px = x(point.value);
     let y = centerY;
-    for (let k = 0; Math.ceil(k / 2) * 6 <= maxOffset; k++) {
+    for (let k = 0; Math.ceil(k / 2) * 6 + r <= halfHeight; k++) {
       const candidate = centerY + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 6;
       if (placed.every((p) => Math.hypot(p.x - px, p.y - candidate) >= p.r + r + GAP)) {
         y = candidate;
@@ -98,8 +100,15 @@ export function Beeswarm({
   const [lo, hi] = domain;
   const plotBottom = height - AXIS;
   const centerY = (TOP + plotBottom) / 2;
+  // Inset the scale by the biggest dot so dots at either end of the domain stay inside the
+  // plot; the outermost bands stretch over that inset.
+  const pad = Math.max(6, ...points.map(radiusFor)) + GAP;
   const x = (v: number) =>
-    LEFT + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo || 1)) * (WIDTH - LEFT - RIGHT);
+    LEFT +
+    pad +
+    ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo || 1)) * (WIDTH - LEFT - RIGHT - 2 * pad);
+  const bandLeft = (from: number) => (from <= lo ? LEFT : x(from));
+  const bandRight = (to: number) => (to >= hi ? WIDTH - RIGHT : x(to) - 4);
   const dots = packBeeswarm(points, x, centerY, (plotBottom - TOP) / 2);
 
   return (
@@ -114,13 +123,13 @@ export function Beeswarm({
           <g key={b.label}>
             <rect
               className="juice-beeswarm-band"
-              x={x(b.from)}
+              x={bandLeft(b.from)}
               y={TOP}
-              width={Math.max(0, x(b.to) - x(b.from) - 4)}
+              width={Math.max(0, bandRight(b.to) - bandLeft(b.from))}
               height={plotBottom - TOP}
               rx={8}
             />
-            <text className="juice-beeswarm-axis" x={x(b.from) + 10} y={TOP + 18}>
+            <text className="juice-beeswarm-axis" x={bandLeft(b.from) + 10} y={TOP + 18}>
               {b.label}
             </text>
           </g>
