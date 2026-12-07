@@ -37,6 +37,22 @@ const neutralColors = [
   { name: '--juice-color-text-subtle', label: 'Text Subtle', value: 'hsl(220 9% 46%)' },
 ];
 
+const chartColors = [
+  { name: '--juice-chart-cat-1', label: 'Categorical 1' },
+  { name: '--juice-chart-cat-2', label: 'Categorical 2' },
+  { name: '--juice-chart-cat-3', label: 'Categorical 3' },
+  { name: '--juice-chart-cat-4', label: 'Categorical 4' },
+  { name: '--juice-chart-cat-5', label: 'Categorical 5' },
+  { name: '--juice-chart-cat-6', label: 'Categorical 6' },
+  { name: '--juice-chart-seq-1', label: 'Sequential 1 (low)' },
+  { name: '--juice-chart-seq-2', label: 'Sequential 2' },
+  { name: '--juice-chart-seq-3', label: 'Sequential 3' },
+  { name: '--juice-chart-seq-4', label: 'Sequential 4' },
+  { name: '--juice-chart-seq-5', label: 'Sequential 5 (high)' },
+  { name: '--juice-chart-void', label: 'Void' },
+  { name: '--juice-chart-grid', label: 'Grid' },
+];
+
 const spacingScale = [
   { name: '--juice-space-1', value: '0.25rem (4px)' },
   { name: '--juice-space-2', value: '0.5rem (8px)' },
@@ -169,6 +185,46 @@ export const Palette: Story = {
           }}
         >
           {neutralColors.map((c) => (
+            <div
+              key={c.name}
+              style={{
+                border: '1px solid var(--juice-color-border)',
+                borderRadius: '8px',
+                overflow: 'hidden',
+              }}
+            >
+              <div style={{ height: 64, backgroundColor: `var(${c.name})` }} />
+              <div style={{ padding: '0.75rem' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>{c.label}</div>
+                <div
+                  style={{
+                    fontSize: '0.75rem',
+                    fontFamily: 'var(--juice-font-mono)',
+                    color: 'var(--juice-color-text-subtle)',
+                    marginTop: 2,
+                  }}
+                >
+                  {c.name}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Chart Colors */}
+      <div>
+        <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginBottom: '1rem' }}>
+          Chart Palette
+        </h3>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+            gap: '1rem',
+          }}
+        >
+          {chartColors.map((c) => (
             <div
               key={c.name}
               style={{

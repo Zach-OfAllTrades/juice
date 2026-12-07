@@ -5,3 +5,5 @@ export * from './Tabs';
 export * from './Row';
 export * from './EmptyState';
 export * from './StatGrid';
+export * from './ChartTooltip';
+export * from './Legend';
