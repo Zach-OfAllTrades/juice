@@ -6,6 +6,8 @@ const meta = {
   title: 'Organisms/Table',
   component: Table,
   tags: ['autodocs'],
+  // Stories compose their own children in `render`; this only satisfies the required prop.
+  args: { children: null },
 } satisfies Meta<typeof Table>;
 
 export default meta;
