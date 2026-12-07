@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useMemo, useRef } from 'react';
+import { type KeyboardEvent, type ReactNode, useId, useMemo } from 'react';
 import { computeOverlapLayout } from '../../../utils/overlapLayout';
 import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
 import type { ChartMarkSymbol } from '../../molecules/Legend';
@@ -134,7 +134,10 @@ export function RingTimeline<K extends Key = Key>({
   className = '',
 }: RingTimelineProps<K>) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const { frameProps, bind, hover, isActive } = useChartHover<RingFocus<K>>({ getKey: focusKey });
+  const { frameProps, bind, hover, isActive } = useChartHover<RingFocus<K>>({
+    getKey: focusKey,
+    onChange: onFocusChange,
+  });
   const scale = ringScale(range, sweep);
 
   const layout = useMemo(() => computeOverlapLayout(items), [items]);
@@ -148,15 +151,6 @@ export function RingTimeline<K extends Key = Key>({
         .filter((c) => c.hidden > 0),
     [items, layout, maxLanes]
   );
-
-  // Report focus changes once per change, not on every pointer move.
-  const lastKey = useRef<string | null>(null);
-  useEffect(() => {
-    const key = hover.item ? focusKey(hover.item) : null;
-    if (key === lastKey.current) return;
-    lastKey.current = key;
-    onFocusChange?.(hover.item);
-  }, [hover.item, onFocusChange]);
 
   const activateOnKey = (id: K, e: KeyboardEvent<Element>) => {
     if (onItemClick && (e.key === 'Enter' || e.key === ' ')) {
@@ -204,10 +198,10 @@ export function RingTimeline<K extends Key = Key>({
         <path
           className="juice-ring-fill"
           d={d}
-          role={onItemClick ? 'button' : 'img'}
           aria-label={item.label}
           onClick={onItemClick ? () => onItemClick(item.id) : undefined}
           {...keyHandlers}
+          role={onItemClick ? 'button' : 'img'}
           onKeyDown={(e) => {
             keyHandlers.onKeyDown(e);
             activateOnKey(item.id, e);
@@ -277,7 +271,6 @@ export function RingTimeline<K extends Key = Key>({
         {track.map((t) => {
           const focus: RingFocus<K> = { kind: 'track', id: t.id };
           return (
-            // biome-ignore lint/a11y/noInteractiveElementToNoninteractiveRole: focusable only so keyboard users can inspect it (focus shows the same detail as hover); role="img" carries its accessible name
             <path
               key={t.id}
               className={[
@@ -289,7 +282,6 @@ export function RingTimeline<K extends Key = Key>({
                 .join(' ')}
               style={{ stroke: t.color }}
               d={arcPath(R.trackInner, scale.angle(t.start) + 0.6, scale.angle(t.end) - 0.6)}
-              role="img"
               aria-label={t.label}
               {...bind(focus)}
             />
@@ -301,13 +293,11 @@ export function RingTimeline<K extends Key = Key>({
           const focus: RingFocus<K> = { kind: 'overflow', ids, start: c.start, end: c.end };
           const [x, y] = point(R.badge, scale.angle((c.start + c.end) / 2));
           return (
-            // biome-ignore lint/a11y/noInteractiveElementToNoninteractiveRole: focusable only so keyboard users can inspect it (focus shows the same detail as hover); role="img" carries its accessible name
             <g
               key={focusKey(focus)}
               className={['juice-ring-badge', isActive(focus) && 'juice-ring-badge--focused']
                 .filter(Boolean)
                 .join(' ')}
-              role="img"
               aria-label={`${c.hidden} more overlapping, ${c.items.length} in total`}
               {...bind(focus)}
             >

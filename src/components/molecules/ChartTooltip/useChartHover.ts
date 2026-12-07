@@ -3,6 +3,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -25,6 +26,8 @@ export interface UseChartHoverOptions<T> {
   anchor?: 'mark' | 'pointer';
   /** Identity for items, so re-created item objects still count as the active one */
   getKey?: (item: T) => string | number;
+  /** Called when the active item changes (once per change, not on every pointer move) */
+  onChange?: (item: T | null) => void;
 }
 
 type MarkEvent = PointerEvent<Element> | FocusEvent<Element>;
@@ -45,7 +48,11 @@ type MarkEvent = PointerEvent<Element> | FocusEvent<Element>;
  * </div>
  * ```
  */
-export function useChartHover<T>({ anchor = 'mark', getKey }: UseChartHoverOptions<T> = {}) {
+export function useChartHover<T>({
+  anchor = 'mark',
+  getKey,
+  onChange,
+}: UseChartHoverOptions<T> = {}) {
   const id = useId();
   const frameRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<ChartHoverState<T>>({
@@ -54,6 +61,17 @@ export function useChartHover<T>({ anchor = 'mark', getKey }: UseChartHoverOptio
     y: 0,
     bottom: 0,
     id,
+  });
+
+  // Report changes by identity, so re-renders and pointer moves over the same mark stay quiet.
+  const keyOf = (item: T | null) =>
+    item === null ? null : getKey ? getKey(item) : (item as unknown as object);
+  const lastKey = useRef<unknown>(null);
+  useEffect(() => {
+    const key = keyOf(hover.item);
+    if (Object.is(key, lastKey.current)) return;
+    lastKey.current = key;
+    onChange?.(hover.item);
   });
 
   const clear = useCallback(
@@ -92,6 +110,9 @@ export function useChartHover<T>({ anchor = 'mark', getKey }: UseChartHoverOptio
   );
 
   const bind = (item: T) => ({
+    // Marks are focusable so keyboard users can inspect them; role="img" lets the mark's
+    // aria-label name it. Override the role after the spread for actionable marks.
+    role: 'img' as const,
     tabIndex: 0,
     'aria-describedby': isActive(item) ? id : undefined,
     onPointerEnter: (e: PointerEvent<Element>) => show(item, e),

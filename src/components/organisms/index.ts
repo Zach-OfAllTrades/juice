@@ -11,3 +11,7 @@ export * from './TimePicker';
 export * from './DatePicker';
 export * from './DateTimePicker';
 export * from './RingTimeline';
+export * from './DotStrip';
+export * from './CalendarHeatmap';
+export * from './Beeswarm';
+export * from './DotSeries';
