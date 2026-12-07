@@ -6,6 +6,8 @@ const meta = {
   title: 'Molecules/ChartTooltip',
   component: ChartTooltip,
   tags: ['autodocs'],
+  // Stories wire up their own hover state in `render`; this only satisfies the required props.
+  args: { hover: { item: null, x: 0, y: 0, bottom: 0, id: '' }, render: () => null },
 } satisfies Meta<typeof ChartTooltip>;
 
 export default meta;
@@ -78,7 +80,6 @@ function BarChart() {
 
 /** Hover or tab through the bars. The tooltip stays inside the chart and flips below tall bars. */
 export const Bars: Story = {
-  args: { hover: { item: null, x: 0, y: 0, bottom: 0, id: '' }, render: () => null },
   render: () => <BarChart />,
 };
 
@@ -104,6 +105,5 @@ function AreaChart() {
 
 /** `anchor: 'pointer'` for large marks, where the mark's top edge isn't a useful anchor. */
 export const FollowPointer: Story = {
-  args: { hover: { item: null, x: 0, y: 0, bottom: 0, id: '' }, render: () => null },
   render: () => <AreaChart />,
 };
