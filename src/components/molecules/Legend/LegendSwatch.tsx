@@ -39,6 +39,8 @@ export function LegendSwatch({
   className = '',
   ...props
 }: LegendSwatchProps) {
+  // Colors go through `style` so CSS variables (the chart tokens) always resolve; support
+  // for var() in SVG presentation attributes isn't something to rely on across engines.
   // useId output can contain characters that break url(#…) references.
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const colors = Array.isArray(color) ? color : [color];
@@ -49,7 +51,7 @@ export function LegendSwatch({
   const shape = (c: string, ref: string) => {
     switch (variant) {
       case 'faint':
-        return <rect width={W} height={H} rx={3} fill={c} fillOpacity={0.3} />;
+        return <rect width={W} height={H} rx={3} style={{ fill: c }} fillOpacity={0.3} />;
       case 'outline':
         return (
           <rect
@@ -59,7 +61,7 @@ export function LegendSwatch({
             height={H - 1.5}
             rx={3}
             fill="none"
-            stroke={c}
+            style={{ stroke: c }}
             strokeWidth={1.5}
           />
         );
@@ -74,14 +76,14 @@ export function LegendSwatch({
               height={H - 1.5}
               rx={3}
               fill="none"
-              stroke={c}
+              style={{ stroke: c }}
               strokeOpacity={0.6}
               strokeWidth={1.5}
             />
           </>
         );
       case 'void':
-        return <rect width={W} height={H} rx={3} fill="var(--juice-chart-void)" />;
+        return <rect width={W} height={H} rx={3} style={{ fill: 'var(--juice-chart-void)' }} />;
       case 'dashed':
         return (
           <line
@@ -89,7 +91,7 @@ export function LegendSwatch({
             y1={H / 2}
             x2={W - 1}
             y2={H / 2}
-            stroke={c}
+            style={{ stroke: c }}
             strokeWidth={2}
             strokeDasharray="3 2"
           />
@@ -101,15 +103,15 @@ export function LegendSwatch({
             y1={H / 2}
             x2={W - 1}
             y2={H / 2}
-            stroke={c}
+            style={{ stroke: c }}
             strokeWidth={2}
             strokeLinecap="round"
           />
         );
       case 'dot':
-        return <circle cx={W / 2} cy={H / 2} r={4} fill={c} />;
+        return <circle cx={W / 2} cy={H / 2} r={4} style={{ fill: c }} />;
       default:
-        return <rect width={W} height={H} rx={3} fill={c} />;
+        return <rect width={W} height={H} rx={3} style={{ fill: c }} />;
     }
   };
 
@@ -136,7 +138,7 @@ export function LegendSwatch({
                 patternUnits="userSpaceOnUse"
                 patternTransform="rotate(45)"
               >
-                <rect width={1.4} height={4} fill={c} />
+                <rect width={1.4} height={4} style={{ fill: c }} />
               </pattern>
             )}
           </defs>
@@ -147,7 +149,7 @@ export function LegendSwatch({
         <polyline
           points="6.5,6.2 9,8.6 13.5,3.6"
           fill="none"
-          stroke="var(--juice-color-text-on-brand)"
+          style={{ stroke: 'var(--juice-color-surface)' }}
           strokeWidth={1.6}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -159,7 +161,7 @@ export function LegendSwatch({
           y1={H / 2}
           x2={W - 2}
           y2={H / 2}
-          stroke="var(--juice-color-text-subtle)"
+          style={{ stroke: 'var(--juice-color-text-subtle)' }}
           strokeWidth={1.5}
         />
       )}
