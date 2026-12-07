@@ -1,0 +1,94 @@
+.juice-range-chart {
+  font-family: var(--juice-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.juice-range-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-range-chart-grid {
+  stroke: var(--juice-chart-grid);
+}
+
+.juice-range-chart-axis {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-range-chart-band {
+  fill: transparent;
+  transition: fill var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-range-chart-row--active .juice-range-chart-band {
+  fill: var(--juice-color-bg-subtle);
+}
+
+/* Labels are HTML (in a foreignObject) so long ones truncate cleanly. */
+.juice-range-chart-label {
+  font-size: var(--juice-text-sm);
+  line-height: 24px;
+  color: var(--juice-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Each row sets `color` to its color. */
+.juice-range-chart-bar {
+  fill: currentColor;
+  fill-opacity: 0.28;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.juice-range-chart-hatch-line {
+  fill: var(--juice-color-text-subtle);
+}
+
+.juice-range-chart-link {
+  stroke: var(--juice-color-text-subtle);
+  stroke-width: 1.5;
+}
+.juice-range-chart-link--over {
+  stroke-dasharray: 3 3;
+}
+
+.juice-range-chart-marker {
+  fill: currentColor;
+  stroke: var(--juice-color-surface);
+  stroke-width: 2;
+}
+
+.juice-range-chart-annotation {
+  font-size: 12px;
+  font-weight: var(--juice-weight-semibold);
+  dominant-baseline: middle;
+  fill: var(--juice-color-text-subtle);
+}
+.juice-range-chart-annotation--emphasis {
+  fill: var(--juice-color-text);
+}
+
+.juice-range-chart-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.juice-range-chart-hit:focus {
+  outline: none;
+}
+.juice-range-chart-row:has(.juice-range-chart-hit:focus-visible) .juice-range-chart-band {
+  fill: var(--juice-color-bg-subtle);
+  stroke: var(--juice-color-focus-ring);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-range-chart-band {
+    transition: none;
+  }
+}
