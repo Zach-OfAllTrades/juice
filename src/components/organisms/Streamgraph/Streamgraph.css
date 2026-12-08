@@ -1,0 +1,85 @@
+.juice-stream {
+  font-family: var(--juice-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.juice-stream svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The surface-colored stroke is the gap between layers. */
+.juice-stream-layer {
+  stroke: var(--juice-color-surface);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.juice-stream-label {
+  font-size: 12px;
+  dominant-baseline: middle;
+  fill: var(--juice-color-text-subtle);
+}
+
+.juice-stream-axis {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--juice-color-text-subtle);
+}
+.juice-stream-axis--muted {
+  fill: var(--juice-color-text-muted);
+}
+
+.juice-stream-crosshair {
+  stroke: var(--juice-color-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+  transition: transform var(--juice-duration-base) var(--juice-easing-standard);
+}
+
+.juice-stream-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+.juice-stream-hit:focus {
+  outline: none;
+}
+.juice-stream-hit:focus-visible {
+  fill: var(--juice-color-focus-ring);
+  fill-opacity: 0.15;
+}
+
+.juice-stream-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.juice-stream-tip-row {
+  display: flex;
+  align-items: center;
+  gap: var(--juice-space-2);
+  color: var(--juice-color-text-subtle);
+}
+
+.juice-stream-tip-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.juice-stream-tip-value {
+  margin-left: auto;
+  color: var(--juice-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-stream-crosshair {
+    transition: none;
+  }
+}
