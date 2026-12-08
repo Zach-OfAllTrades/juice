@@ -16,3 +16,7 @@ export * from './CalendarHeatmap';
 export * from './Beeswarm';
 export * from './DotSeries';
 export * from './RangeChart';
+export * from './Streamgraph';
+export * from './Mosaic';
+export * from './StackedBars';
+export * from './ProgressTimeline';

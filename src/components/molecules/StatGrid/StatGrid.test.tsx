@@ -23,6 +23,21 @@ describe('StatGrid', () => {
     expect(screen.getByText('$128,400')).toHaveClass('juice-stat-card__value--positive');
   });
 
+  it('adds the compact modifier only when asked', () => {
+    const { container, rerender } = render(
+      <StatGrid>
+        <StatCard label="a" value="1" />
+      </StatGrid>
+    );
+    expect(container.firstChild).not.toHaveClass('juice-stat-grid--compact');
+    rerender(
+      <StatGrid compact>
+        <StatCard label="a" value="1" />
+      </StatGrid>
+    );
+    expect(container.firstChild).toHaveClass('juice-stat-grid--compact');
+  });
+
   it('exposes StatCard as StatGrid.Card', () => {
     expect(StatGrid.Card).toBe(StatCard);
   });

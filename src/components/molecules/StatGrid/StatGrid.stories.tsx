@@ -24,3 +24,17 @@ export const Default: Story = {
     </StatGrid>
   ),
 };
+
+/** `compact` for stats inside another card or a narrow column. */
+export const Compact: Story = {
+  render: () => (
+    <div style={{ width: 360 }}>
+      <StatGrid compact>
+        <StatCard label="blocks done" value="8 / 19" />
+        <StatCard label="missed" value="1" />
+        <StatCard label="won't do" value="1" />
+        <StatCard label="day started" value="06:12" />
+      </StatGrid>
+    </div>
+  ),
+};

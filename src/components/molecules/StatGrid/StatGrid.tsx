@@ -49,11 +49,14 @@ export function StatCard({
 
 export interface StatGridProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
+  /** Tighter cards and gaps, for stats inside another card or a narrow column */
+  compact?: boolean;
 }
 
 /**
  * StatGrid — responsive auto-fit grid layout for a row of `StatCard`s.
- * Collapses to 2 columns, then 1, on narrower viewports.
+ * Collapses to 2 columns, then 1, on narrower viewports. `compact` tightens it for use inside
+ * another card.
  *
  * @example
  * ```tsx
@@ -63,9 +66,14 @@ export interface StatGridProps extends HTMLAttributes<HTMLDivElement> {
  * </StatGrid>
  * ```
  */
-export function StatGrid({ className = '', children, ...props }: StatGridProps) {
+export function StatGrid({ className = '', compact = false, children, ...props }: StatGridProps) {
   return (
-    <div className={['juice-stat-grid', className].filter(Boolean).join(' ')} {...props}>
+    <div
+      className={['juice-stat-grid', compact && 'juice-stat-grid--compact', className]
+        .filter(Boolean)
+        .join(' ')}
+      {...props}
+    >
       {children}
     </div>
   );

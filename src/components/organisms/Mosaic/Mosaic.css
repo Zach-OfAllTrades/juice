@@ -1,0 +1,50 @@
+.juice-mosaic {
+  font-family: var(--juice-font-sans);
+}
+
+.juice-mosaic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.juice-mosaic-group {
+  font-size: 11px;
+  fill: var(--juice-color-text-subtle);
+}
+
+/* Each group sets `color` to its color; tiles fill with it. */
+.juice-mosaic-tile {
+  fill: currentColor;
+  stroke: var(--juice-color-surface);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: stroke var(--juice-duration-fast) var(--juice-easing-standard);
+}
+.juice-mosaic-tile--muted {
+  fill-opacity: 0.22;
+}
+.juice-mosaic-tile--active,
+.juice-mosaic-tile:focus-visible {
+  stroke: var(--juice-color-text);
+}
+.juice-mosaic-tile:focus {
+  outline: none;
+}
+
+.juice-mosaic-label {
+  font-size: 11px;
+  font-weight: var(--juice-weight-semibold);
+  fill: var(--juice-color-surface);
+  pointer-events: none;
+}
+.juice-mosaic-label--muted {
+  fill: var(--juice-color-text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-mosaic-tile {
+    transition: none;
+  }
+}
