@@ -1,5 +1,6 @@
-import { type HTMLAttributes, type ReactNode, useLayoutEffect, useState } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
+import { useFrameWidth } from '../../molecules/ChartTooltip/useFrameWidth';
 import './ProgressTimeline.css';
 
 export interface ProgressMilestone {
@@ -109,22 +110,8 @@ export function ProgressTimeline({
   const { frameProps, bind, hover } = useChartHover<ProgressMilestone>({
     getKey: (m) => m.id,
   });
-  // Draw at the frame's real width (one unit per px), so the chart fills its container
-  // while text stays the same size instead of scaling up with it.
-  const [W, setW] = useState(DEFAULT_W);
-  const frameRef = frameProps.ref;
-  useLayoutEffect(() => {
-    const el = frameRef.current;
-    if (!el) return;
-    const measure = () => {
-      const width = el.clientWidth;
-      if (width > 0) setW(Math.max(MIN_W, Math.round(width)));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [frameRef]);
+  // Drawn at the frame's real width, so text stays the same size as the chart fills its card.
+  const W = useFrameWidth(frameProps.ref, DEFAULT_W, MIN_W);
   const hasSpark = rows.some((r) => r.sparkline?.length);
   const RIGHT = W - (hasSpark ? SPARK_GUTTER : LABEL_GUTTER);
   const SPARK_X = RIGHT + 22;
