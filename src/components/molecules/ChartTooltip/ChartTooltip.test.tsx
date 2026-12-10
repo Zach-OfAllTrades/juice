@@ -54,4 +54,32 @@ describe('ChartTooltip', () => {
     fireEvent.keyDown(mark, { key: 'Escape' });
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
+
+  it('renders into the page, outside a clipping frame', () => {
+    render(<Chart />);
+    fireEvent.pointerEnter(screen.getByTestId('a'));
+    const tip = screen.getByRole('tooltip');
+    expect(screen.getByTestId('frame')).not.toContainElement(tip);
+    expect(tip.parentElement).toBe(document.body);
+    expect(tip).toHaveClass('juice-chart-tooltip--page');
+  });
+
+  it('renders inside the dialog a chart sits in, so it stacks above that dialog', () => {
+    render(
+      <dialog open aria-label="Details" data-testid="dialog">
+        <Chart />
+      </dialog>
+    );
+    fireEvent.pointerEnter(screen.getByTestId('a'));
+    const tip = screen.getByRole('tooltip');
+    expect(tip.parentElement).toBe(screen.getByTestId('dialog'));
+    expect(tip).toHaveClass('juice-chart-tooltip--dialog');
+  });
+
+  it('stays open when the page scrolls, e.g. when focus scrolls a mark into view', () => {
+    render(<Chart />);
+    fireEvent.focus(screen.getByTestId('a'));
+    fireEvent.scroll(window);
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Alpha');
+  });
 });

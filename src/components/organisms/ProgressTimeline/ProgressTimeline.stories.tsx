@@ -113,3 +113,22 @@ export const Goals: Story = {
     </div>
   ),
 };
+
+/** Each goal on its own scale, so a six-week goal is as readable as a six-month one. */
+export const PerRowScale: Story = {
+  args: {
+    ariaLabel: "Each goal's progress along its own timeline",
+    scale: 'row',
+    rows: ROWS.map((r) => ({
+      ...r,
+      ticks: [r.start, (r.start + r.end) / 2, r.end].map((t) => ({ at: t, label: short(t) })),
+    })),
+    now: TODAY,
+    sparklineTitle: 'Done / week',
+  },
+  render: (args) => (
+    <div style={{ width: 780 }}>
+      <ProgressTimeline {...args} />
+    </div>
+  ),
+};

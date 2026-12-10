@@ -67,6 +67,23 @@ describe('RingTimeline', () => {
     expect(onFocusChange).toHaveBeenCalledTimes(1);
   });
 
+  it('makes track items buttons too when onItemClick is set', () => {
+    const onItemClick = vi.fn();
+    render(
+      <RingTimeline
+        {...base}
+        items={[]}
+        track={[{ id: 9, start: 700, end: 800, color: '#c98500', label: 'Laundry' }]}
+        onItemClick={onItemClick}
+      />
+    );
+    const track = screen.getByRole('button', { name: 'Laundry' });
+    fireEvent.click(track);
+    fireEvent.keyDown(track, { key: 'Enter' });
+    expect(onItemClick).toHaveBeenCalledTimes(2);
+    expect(onItemClick).toHaveBeenCalledWith(9);
+  });
+
   it('makes blocks buttons when onItemClick is set', () => {
     const onItemClick = vi.fn();
     render(<RingTimeline {...base} items={[item(1, 540, 600)]} onItemClick={onItemClick} />);

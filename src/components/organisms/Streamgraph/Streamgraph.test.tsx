@@ -30,7 +30,8 @@ describe('Streamgraph', () => {
     fireEvent.focus(screen.getByRole('img', { name: /^Mon/ }));
     expect(onColumnFocus).toHaveBeenLastCalledWith(0);
     expect(container.querySelector('.juice-stream-crosshair')).toBeInTheDocument();
-    const rows = Array.from(container.querySelectorAll('.juice-stream-tip-row')).map(
+    // The tooltip renders in a portal on the page, not inside the chart.
+    const rows = Array.from(document.querySelectorAll('.juice-stream-tip-row')).map(
       (r) => r.textContent
     );
     expect(rows).toEqual(['Work120', 'Home30']);

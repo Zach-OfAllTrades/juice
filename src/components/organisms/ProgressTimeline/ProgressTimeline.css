@@ -102,3 +102,8 @@
 .juice-pt-spark {
   fill: currentColor;
 }
+
+.juice-pt-row-tick {
+  stroke: var(--juice-chart-grid);
+  stroke-width: 1;
+}

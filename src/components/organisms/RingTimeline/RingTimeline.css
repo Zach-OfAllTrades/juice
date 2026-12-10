@@ -139,7 +139,7 @@
   fill: none;
   stroke-width: 8;
   stroke-dasharray: 6 4;
-  cursor: pointer;
+  pointer-events: none;
   transition: stroke-opacity var(--juice-duration-base) var(--juice-easing-standard), stroke-width
     var(--juice-duration-base) var(--juice-easing-standard);
 }
@@ -150,7 +150,14 @@
   stroke-opacity: 1;
   stroke-width: 11;
 }
-.juice-ring-track:focus {
+.juice-ring-track-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.juice-ring-track-hit:focus {
   outline: none;
 }
 
