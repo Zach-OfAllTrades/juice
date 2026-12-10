@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
+import { useFrameWidth } from '../../molecules/ChartTooltip/useFrameWidth';
 import './Beeswarm.css';
 
 export interface BeeswarmPoint {
@@ -21,7 +22,7 @@ export interface BeeswarmProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   ticks?: { value: number; label: string }[];
   /** Shaded spans of the axis with a label, e.g. "Fresh" / "Stale" */
   bands?: { from: number; to: number; label: string }[];
-  /** Height in viewBox units (the chart is 600 wide and scales to its container) */
+  /** Height in px; the chart fills its container's width */
   height?: number;
   onPointFocus?: (point: BeeswarmPoint | null) => void;
   hideTooltip?: boolean;
@@ -29,7 +30,9 @@ export interface BeeswarmProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   ariaLabel: string;
 }
 
-const WIDTH = 600;
+/** Width drawn before the frame is measured, and the narrowest it lays out for */
+const DEFAULT_WIDTH = 600;
+const MIN_WIDTH = 320;
 const LEFT = 30;
 const RIGHT = 20;
 const TOP = 14;
@@ -97,6 +100,8 @@ export function Beeswarm({
     getKey: (p) => p.id,
     onChange: onPointFocus,
   });
+  // Drawn at the frame's real width, so dots and text keep their size as the chart fills its card.
+  const WIDTH = useFrameWidth(frameProps.ref, DEFAULT_WIDTH, MIN_WIDTH);
   const [lo, hi] = domain;
   const plotBottom = height - AXIS;
   const centerY = (TOP + plotBottom) / 2;

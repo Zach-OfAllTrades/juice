@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Beeswarm, type BeeswarmPoint, packBeeswarm } from './Beeswarm';
 
 const pts: BeeswarmPoint[] = [1, 2, 3, 4, 5].map((id) => ({
@@ -84,5 +84,18 @@ describe('Beeswarm', () => {
     render(<Beeswarm ariaLabel="Ages" domain={[0, 40]} points={pts} />);
     fireEvent.pointerEnter(screen.getByRole('img', { name: 'Item 3' }));
     expect(screen.getByRole('tooltip')).toHaveTextContent('Item 3');
+  });
+
+  it("draws at its container's width, so text keeps its size", () => {
+    const spy = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(900);
+    const { container } = render(
+      <Beeswarm
+        ariaLabel="Ages"
+        domain={[0, 10]}
+        points={[{ id: 1, value: 5, color: '#000', label: 'A' }]}
+      />
+    );
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 900 250');
+    spy.mockRestore();
   });
 });
