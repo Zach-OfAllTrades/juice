@@ -1,10 +1,18 @@
-/* The frame is the positioning context for the tooltip. */
+/* The frame is the positioning context for the origin marker the tooltip measures from. */
 .juice-chart-frame {
   position: relative;
 }
 
-.juice-chart-tooltip {
+.juice-chart-tooltip-origin {
   position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.juice-chart-tooltip {
   top: 0;
   left: 0;
   max-width: 260px;
@@ -19,8 +27,19 @@
   line-height: var(--juice-leading-normal);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
-  z-index: var(--juice-z-tooltip);
   animation: juice-chart-tooltip-in var(--juice-duration-fast) var(--juice-easing-standard);
+}
+
+/* On the page: above the content, beneath any overlay, modal or drawer opened over it. */
+.juice-chart-tooltip--page {
+  position: fixed;
+  z-index: calc(var(--juice-z-overlay) - 1);
+}
+
+/* Inside a dialog: above the dialog's own content. */
+.juice-chart-tooltip--dialog {
+  position: absolute;
+  z-index: var(--juice-z-tooltip);
 }
 
 @keyframes juice-chart-tooltip-in {

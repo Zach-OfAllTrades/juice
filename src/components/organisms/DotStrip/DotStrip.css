@@ -91,7 +91,6 @@
 
 .juice-dotstrip-hit {
   fill: transparent;
-  cursor: pointer;
 }
 .juice-dotstrip-hit:focus {
   outline: none;
@@ -105,4 +104,8 @@
   .juice-dotstrip-dot circle:first-child {
     transition: none;
   }
+}
+
+.juice-dotstrip--clickable .juice-dotstrip-hit {
+  cursor: pointer;
 }

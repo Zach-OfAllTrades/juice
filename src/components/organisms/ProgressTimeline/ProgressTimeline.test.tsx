@@ -58,4 +58,40 @@ describe('ProgressTimeline', () => {
     expect(screen.getByText('today')).toBeInTheDocument();
     expect(container.querySelectorAll('.juice-pt-spark')).toHaveLength(3);
   });
+
+  it('stretches every row across the full width with scale="row"', () => {
+    const short = { id: 3, label: 'Short', start: 0, end: 10, progress: 0 };
+    const long = { id: 4, label: 'Long', start: 0, end: 1000, progress: 0 };
+    const { container } = render(
+      <ProgressTimeline ariaLabel="Goals" scale="row" rows={[short, long]} />
+    );
+    const [a, b] = Array.from(container.querySelectorAll('.juice-pt-track'));
+    expect(a.getAttribute('x1')).toBe(b.getAttribute('x1'));
+    expect(a.getAttribute('x2')).toBe(b.getAttribute('x2'));
+  });
+
+  it('spreads a short row\'s milestones apart with scale="row"', () => {
+    const goal = {
+      id: 5,
+      label: 'Six weeks',
+      start: 0,
+      end: 42,
+      progress: 0,
+      milestones: [
+        { id: 'a', at: 9, label: 'A', reached: false },
+        { id: 'b', at: 14, label: 'B', reached: false },
+      ],
+    };
+    const gap = (scale: 'row' | 'shared') => {
+      const { container, unmount } = render(
+        <ProgressTimeline ariaLabel="Goals" scale={scale} domain={[0, 180]} rows={[goal]} />
+      );
+      const xs = Array.from(container.querySelectorAll('.juice-pt-milestone')).map((m) =>
+        Number(m.getAttribute('x'))
+      );
+      unmount();
+      return xs[1] - xs[0];
+    };
+    expect(gap('row')).toBeGreaterThan(gap('shared') * 3);
+  });
 });

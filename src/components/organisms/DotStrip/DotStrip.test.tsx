@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DotStrip } from './DotStrip';
 
 const rows = [
@@ -52,5 +52,15 @@ describe('DotStrip', () => {
     );
     expect(container.querySelectorAll('.juice-dotstrip-highlight').length).toBeGreaterThan(0);
     expect(screen.getByText('Nov 9')).toBeInTheDocument();
+  });
+
+  it('makes dots buttons that report their row and column when onCellClick is set', () => {
+    const onCellClick = vi.fn();
+    render(<DotStrip ariaLabel="Routines" rows={rows} onCellClick={onCellClick} />);
+    const missed = screen.getByRole('button', { name: 'Wed: missed' });
+    fireEvent.click(missed);
+    fireEvent.keyDown(missed, { key: ' ' });
+    expect(onCellClick).toHaveBeenCalledTimes(2);
+    expect(onCellClick).toHaveBeenCalledWith(rows[0], 2);
   });
 });

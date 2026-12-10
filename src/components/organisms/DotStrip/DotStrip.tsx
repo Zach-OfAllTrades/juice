@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
 import './DotStrip.css';
 
@@ -36,6 +36,8 @@ export interface DotStripProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   highlightColumn?: number;
   /** Width of one column in px (default 17) */
   cellSize?: number;
+  /** Makes dots buttons (click, Enter or Space), e.g. to open the occurrence */
+  onCellClick?: (row: DotStripRow, column: number) => void;
   /** Accessible name for the whole chart */
   ariaLabel: string;
 }
@@ -69,6 +71,7 @@ export function DotStrip({
   columnLabels = [],
   highlightColumn,
   cellSize = 17,
+  onCellClick,
   ariaLabel,
   className = '',
   ...props
@@ -109,7 +112,14 @@ export function DotStrip({
       role="group"
       aria-label={ariaLabel}
       {...frameProps}
-      className={[frameProps.className, 'juice-dotstrip', className].filter(Boolean).join(' ')}
+      className={[
+        frameProps.className,
+        'juice-dotstrip',
+        onCellClick && 'juice-dotstrip--clickable',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       {...props}
     >
       <div
@@ -143,6 +153,7 @@ export function DotStrip({
                   const h: Hovered = { row, col, cell };
                   const active = isActive(h);
                   const r = RADIUS[cell.state] + (active ? 1.5 : 0);
+                  const handlers = bind(h);
                   return (
                     <g
                       key={key}
@@ -156,7 +167,16 @@ export function DotStrip({
                         cy={ROW_HEIGHT / 2}
                         r={cellSize / 2}
                         aria-label={cell.label}
-                        {...bind(h)}
+                        {...handlers}
+                        role={onCellClick ? 'button' : 'img'}
+                        onClick={onCellClick ? () => onCellClick(row, col) : undefined}
+                        onKeyDown={(e: KeyboardEvent<SVGCircleElement>) => {
+                          handlers.onKeyDown(e);
+                          if (onCellClick && (e.key === 'Enter' || e.key === ' ')) {
+                            e.preventDefault();
+                            onCellClick(row, col);
+                          }
+                        }}
                       />
                     </g>
                   );

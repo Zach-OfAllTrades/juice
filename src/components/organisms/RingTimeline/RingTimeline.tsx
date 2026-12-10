@@ -74,7 +74,7 @@ export interface RingTimelineProps<K extends Key = Key> {
   highlightedIds?: K[];
   /** Called when the pointed-at or focused block, track item or badge changes */
   onFocusChange?: (focus: RingFocus<K> | null) => void;
-  /** Makes blocks buttons (click, Enter or Space) */
+  /** Makes blocks and track items buttons (click, Enter or Space) */
   onItemClick?: (id: K) => void;
   /** Optional tooltip for the focused element */
   renderTooltip?: (focus: RingFocus<K>) => ReactNode;
@@ -270,21 +270,35 @@ export function RingTimeline<K extends Key = Key>({
 
         {track.map((t) => {
           const focus: RingFocus<K> = { kind: 'track', id: t.id };
+          const d = arcPath(R.trackInner, scale.angle(t.start) + 0.6, scale.angle(t.end) - 0.6);
+          const keyHandlers = bind(focus);
           return (
-            <path
-              key={t.id}
-              className={[
-                'juice-ring-track',
-                t.faint && 'juice-ring-track--faint',
-                (isActive(focus) || highlighted.has(t.id)) && 'juice-ring-track--focused',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              style={{ stroke: t.color }}
-              d={arcPath(R.trackInner, scale.angle(t.start) + 0.6, scale.angle(t.end) - 0.6)}
-              aria-label={t.label}
-              {...bind(focus)}
-            />
+            <g key={t.id}>
+              <path
+                className={[
+                  'juice-ring-track',
+                  t.faint && 'juice-ring-track--faint',
+                  (isActive(focus) || highlighted.has(t.id)) && 'juice-ring-track--focused',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                style={{ stroke: t.color }}
+                d={d}
+              />
+              {/* The dashed stroke is thin and gappy; a wider solid stroke takes the pointer. */}
+              <path
+                className="juice-ring-track-hit"
+                d={d}
+                aria-label={t.label}
+                {...keyHandlers}
+                role={onItemClick ? 'button' : 'img'}
+                onClick={onItemClick ? () => onItemClick(t.id) : undefined}
+                onKeyDown={(e) => {
+                  keyHandlers.onKeyDown(e);
+                  activateOnKey(t.id, e);
+                }}
+              />
+            </g>
           );
         })}
 
