@@ -21,3 +21,4 @@ export * from './Mosaic';
 export * from './StackedBars';
 export * from './ProgressTimeline';
 export * from './OutlineEditor';
+export * from './Wizard';
