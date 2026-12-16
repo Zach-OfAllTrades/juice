@@ -1,0 +1,80 @@
+.juice-outline {
+  font-family: var(--juice-font-sans);
+}
+
+.juice-outline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--juice-space-1);
+}
+
+/* --juice-outline-depth is set per row; each level indents one step. */
+.juice-outline__row {
+  display: flex;
+  align-items: center;
+  gap: var(--juice-space-2);
+  padding-inline-start: calc(var(--juice-outline-depth, 0) * var(--juice-space-6));
+}
+
+.juice-outline__marker {
+  flex: none;
+  width: var(--juice-space-4);
+  text-align: center;
+  color: var(--juice-color-text-subtle);
+  font-size: var(--juice-text-base);
+  line-height: 1;
+}
+
+/* Reads as a line of text until focused, then shows the same focus
+   treatment as Input. :focus rather than :focus-visible: the editor moves
+   focus itself (after Enter, Tab, Backspace), and a text field being typed
+   into should always show where the caret is. */
+.juice-outline__input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--juice-text-base);
+  color: var(--juice-color-text);
+  background-color: transparent;
+  padding-block: var(--juice-space-1);
+  padding-inline: var(--juice-space-2);
+  border: 1.5px solid transparent;
+  border-radius: var(--juice-radius-md);
+  outline: none;
+  transition: border-color var(--juice-duration-fast) var(--juice-easing-standard), box-shadow
+    var(--juice-duration-fast) var(--juice-easing-standard);
+}
+
+.juice-outline__input::placeholder {
+  color: var(--juice-color-text-muted);
+}
+
+.juice-outline__input:hover:not(:focus) {
+  border-color: var(--juice-color-border);
+}
+
+.juice-outline__input:focus {
+  background-color: var(--juice-color-surface);
+  border-color: var(--juice-color-brand);
+  box-shadow: 0 0 0 3px var(--juice-color-focus-ring);
+}
+
+.juice-outline__trailing {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The keyboard hint is for screen readers; sighted users get it from the
+   app's own copy if it wants one. */
+.juice-outline__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
