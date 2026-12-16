@@ -20,3 +20,4 @@ export * from './Streamgraph';
 export * from './Mosaic';
 export * from './StackedBars';
 export * from './ProgressTimeline';
+export * from './OutlineEditor';
