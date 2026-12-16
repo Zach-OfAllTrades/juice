@@ -124,9 +124,7 @@ export function Wizard({
         </Button>
         <div className="juice-wizard__actions">
           {/* Always rendered, so a status set later is announced. */}
-          <output className="juice-wizard__status">
-            {status}
-          </output>
+          <output className="juice-wizard__status">{status}</output>
           <ButtonGroup label="Step navigation">
             {!isFirst && (
               <Button variant="secondary" onClick={() => onStepChange(steps[index - 1].id)}>
