@@ -1,0 +1,23 @@
+.juice-chip-group {
+  display: flex;
+  align-items: center;
+  gap: var(--juice-space-2);
+}
+
+.juice-chip-group--wrap {
+  flex-wrap: wrap;
+}
+
+.juice-chip-group--scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  /* Room for focus rings, which the scroll box would otherwise clip. The
+     negative margin keeps the chips lined up with the content around it. */
+  padding: var(--juice-space-1);
+  margin: calc(-1 * var(--juice-space-1));
+}
+
+/* A chip in a scrolling row keeps its width instead of shrinking. */
+.juice-chip-group--scroll > * {
+  flex: none;
+}
