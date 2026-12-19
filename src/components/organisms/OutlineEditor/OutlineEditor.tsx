@@ -31,8 +31,12 @@ export interface OutlineEditorProps {
   maxDepth?: number;
   /** Placeholder for an empty row, by its depth and index among its siblings */
   placeholder?: (depth: number, index: number) => string;
+  /** Rendered at the start of each row in place of the level marker, e.g. a checkbox. Juice doesn't interpret it. */
+  renderLeading?: (item: OutlineItem, depth: number) => ReactNode;
   /** Rendered at the end of each row, e.g. a date chip. Juice doesn't interpret it. */
   renderTrailing?: (item: OutlineItem, depth: number) => ReactNode;
+  /** Extra class for a row, e.g. to style finished items */
+  rowClassName?: (item: OutlineItem, depth: number) => string | undefined;
   /** Id for each new item (default: `crypto.randomUUID()`) */
   createId?: () => string;
   /** Accessible name for the outline */
@@ -75,7 +79,9 @@ export function OutlineEditor({
   onChange,
   maxDepth = Number.POSITIVE_INFINITY,
   placeholder,
+  renderLeading,
   renderTrailing,
+  rowClassName,
   createId = defaultCreateId,
   ariaLabel,
   autoFocus = false,
@@ -204,19 +210,31 @@ export function OutlineEditor({
     siblingIndex.push(counters[depth]);
   }
 
+  // A one-level list has no nesting to describe.
+  const flat = maxDepth <= 1;
+
   return (
     <div className={['juice-outline', className].filter(Boolean).join(' ')}>
       <ul className="juice-outline__list" aria-label={ariaLabel} aria-describedby={hintId}>
         {rows.map((row, index) => (
           <li
             key={row.item.id}
-            className="juice-outline__row"
+            className={[
+              'juice-outline__row',
+              value.length > 0 && rowClassName?.(row.item, row.depth),
+            ]
+              .filter(Boolean)
+              .join(' ')}
             aria-level={row.depth + 1}
             style={{ '--juice-outline-depth': row.depth } as CSSProperties}
           >
-            <span className="juice-outline__marker" aria-hidden="true">
-              {MARKERS[Math.min(row.depth, MARKERS.length - 1)]}
-            </span>
+            {renderLeading && value.length > 0 ? (
+              <span className="juice-outline__leading">{renderLeading(row.item, row.depth)}</span>
+            ) : (
+              <span className="juice-outline__marker" aria-hidden="true">
+                {MARKERS[Math.min(row.depth, MARKERS.length - 1)]}
+              </span>
+            )}
             <input
               ref={(el) => {
                 if (el) inputs.current.set(row.item.id, el);
@@ -226,7 +244,7 @@ export function OutlineEditor({
               type="text"
               value={row.item.text}
               placeholder={placeholder?.(row.depth, siblingIndex[index])}
-              aria-label={`Level ${row.depth + 1}`}
+              aria-label={flat ? `Item ${index + 1}` : `Level ${row.depth + 1}`}
               // biome-ignore lint/a11y/noAutofocus: opt-in, for an outline that is the whole step
               autoFocus={autoFocus && index === 0}
               onChange={(e: ChangeEvent<HTMLInputElement>) => setText(index, e.target.value)}
@@ -239,8 +257,9 @@ export function OutlineEditor({
         ))}
       </ul>
       <span id={hintId} className="juice-outline__hint">
-        Enter adds an item. Tab nests it under the one above, Shift+Tab moves it back out. Alt with
-        the arrow keys moves it.
+        {flat
+          ? 'Enter adds an item. Alt with the arrow keys moves it.'
+          : 'Enter adds an item. Tab nests it under the one above, Shift+Tab moves it back out. Alt with the arrow keys moves it.'}
       </span>
     </div>
   );
