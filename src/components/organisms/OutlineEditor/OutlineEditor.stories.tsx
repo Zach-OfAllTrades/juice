@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Badge } from '../../atoms/Badge';
+import { Checkbox } from '../../atoms/Checkbox';
 import { OutlineEditor, type OutlineEditorProps, type OutlineItem } from './OutlineEditor';
 
 const meta = {
@@ -92,6 +93,52 @@ export const WithTrailingDates: Story = {
           value={value}
           onChange={setValue}
           renderTrailing={(item, depth) => <DateChip item={item} depth={depth} value={value} />}
+        />
+      </div>
+    );
+  },
+};
+
+/** One level with a checkbox in front of each item, ticked items struck through. */
+export const Checklist: Story = {
+  args: {
+    ariaLabel: 'Checklist',
+    value: [
+      { id: 'c1', text: 'Research the company and team' },
+      { id: 'c2', text: 'Write 5 STAR stories' },
+      { id: 'c3', text: 'Questions to ask them' },
+      { id: 'c4', text: 'Mock interview' },
+    ],
+    onChange: () => {},
+    maxDepth: 1,
+    placeholder: () => 'Add a step…',
+  },
+  render: function Render(args) {
+    const [value, setValue] = useState(args.value);
+    const [done, setDone] = useState<string[]>(['c1', 'c2']);
+    return (
+      <div style={{ width: 520, maxWidth: '100%' }}>
+        <style>
+          {
+            '.story-done .juice-outline__input { text-decoration: line-through; color: var(--juice-color-text-muted); }'
+          }
+        </style>
+        <OutlineEditor
+          {...args}
+          value={value}
+          onChange={setValue}
+          renderLeading={(item) => (
+            <Checkbox
+              aria-label={`Done: ${item.text}`}
+              checked={done.includes(item.id)}
+              onChange={() =>
+                setDone((d) =>
+                  d.includes(item.id) ? d.filter((x) => x !== item.id) : [...d, item.id]
+                )
+              }
+            />
+          )}
+          rowClassName={(item) => (done.includes(item.id) ? 'story-done' : undefined)}
         />
       </div>
     );

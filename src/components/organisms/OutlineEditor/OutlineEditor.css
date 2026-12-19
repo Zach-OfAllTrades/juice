@@ -62,6 +62,12 @@
   box-shadow: 0 0 0 3px var(--juice-color-focus-ring);
 }
 
+.juice-outline__leading {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 .juice-outline__trailing {
   flex: none;
   display: inline-flex;
