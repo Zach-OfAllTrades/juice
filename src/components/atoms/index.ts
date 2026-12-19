@@ -2,6 +2,7 @@ export * from './Button';
 export * from './Text';
 export * from './Heading';
 export * from './Badge';
+export * from './Chip';
 export * from './Skeleton';
 export * from './Input';
 export * from './Textarea';

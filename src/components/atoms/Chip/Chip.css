@@ -1,0 +1,135 @@
+.juice-chip {
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+
+  font-family: var(--juice-font-sans);
+  font-weight: var(--juice-weight-medium);
+  line-height: var(--juice-leading-tight);
+  white-space: nowrap;
+
+  color: var(--juice-color-text);
+  background-color: var(--juice-color-bg-subtle);
+  border: 1px solid var(--juice-color-border);
+  border-radius: var(--juice-radius-full);
+
+  transition: background-color var(--juice-duration-fast) var(--juice-easing-standard), border-color
+    var(--juice-duration-fast) var(--juice-easing-standard);
+}
+
+.juice-chip__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--juice-space-2);
+  min-width: 0;
+  padding-inline: var(--juice-chip-pad, var(--juice-space-3));
+  /* Inherit so the static and button versions look the same. */
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+}
+
+.juice-chip--md {
+  font-size: var(--juice-text-sm);
+  min-height: 2rem;
+}
+
+.juice-chip--sm {
+  --juice-chip-pad: var(--juice-space-2);
+  font-size: var(--juice-text-xs);
+  min-height: 1.5rem;
+}
+
+.juice-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.juice-chip__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--juice-radius-full);
+  flex-shrink: 0;
+}
+
+.juice-chip__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.juice-chip__icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* ── Interactive ─────────────────────────────────────────────── */
+.juice-chip--interactive .juice-chip__main {
+  cursor: pointer;
+}
+
+.juice-chip--interactive:hover:not(.juice-chip--disabled) {
+  border-color: var(--juice-color-border-strong);
+  background-color: var(--juice-color-bg-muted);
+}
+
+.juice-chip--selected {
+  background-color: var(--juice-color-brand-subtle);
+  border-color: var(--juice-color-brand);
+}
+
+.juice-chip--selected:hover:not(.juice-chip--disabled) {
+  background-color: var(--juice-color-brand-subtle);
+  border-color: var(--juice-color-brand-hover);
+}
+
+.juice-chip__main:focus-visible,
+.juice-chip__remove:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Remove button ───────────────────────────────────────────── */
+.juice-chip--removable .juice-chip__main {
+  padding-inline-end: var(--juice-space-1);
+}
+
+.juice-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  margin: 2px;
+  margin-inline-start: 0;
+  padding: 0 var(--juice-space-1);
+  color: var(--juice-color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--juice-radius-full);
+  cursor: pointer;
+}
+
+.juice-chip__remove:hover:not(:disabled) {
+  color: var(--juice-color-text);
+  background-color: var(--juice-color-bg-muted);
+}
+
+/* ── Disabled ────────────────────────────────────────────────── */
+.juice-chip--disabled {
+  opacity: 0.5;
+}
+
+.juice-chip--disabled .juice-chip__main,
+.juice-chip--disabled .juice-chip__remove {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .juice-chip {
+    transition: none;
+  }
+}
