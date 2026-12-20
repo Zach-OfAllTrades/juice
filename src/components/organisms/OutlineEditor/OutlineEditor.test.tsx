@@ -194,4 +194,40 @@ describe('OutlineEditor', () => {
     expect(screen.getByText('x@1')).toBeInTheDocument();
     expect(screen.getAllByRole('textbox')[1]).toHaveAccessibleName('Level 2');
   });
+
+  it('renders the leading slot in place of the marker, with a row class', () => {
+    const { container } = render(
+      <OutlineEditor
+        ariaLabel="Checklist"
+        value={[
+          { id: 'a', text: 'Alpha' },
+          { id: 'b', text: 'Bravo' },
+        ]}
+        onChange={() => {}}
+        maxDepth={1}
+        renderLeading={(item) => <input type="checkbox" aria-label={`Done: ${item.text}`} />}
+        rowClassName={(item) => (item.id === 'a' ? 'is-done' : undefined)}
+      />
+    );
+    expect(screen.getByRole('checkbox', { name: 'Done: Alpha' })).toBeInTheDocument();
+    expect(container.querySelector('.juice-outline__marker')).not.toBeInTheDocument();
+    const rows = screen.getAllByRole('listitem');
+    expect(rows[0]).toHaveClass('is-done');
+    expect(rows[1]).not.toHaveClass('is-done');
+  });
+
+  it('describes a one-level list without nesting', () => {
+    render(
+      <OutlineEditor
+        ariaLabel="Checklist"
+        value={[{ id: 'a', text: 'Alpha' }]}
+        onChange={() => {}}
+        maxDepth={1}
+      />
+    );
+    expect(screen.getByRole('textbox')).toHaveAccessibleName('Item 1');
+    expect(screen.getByRole('list')).toHaveAccessibleDescription(
+      'Enter adds an item. Alt with the arrow keys moves it.'
+    );
+  });
 });
