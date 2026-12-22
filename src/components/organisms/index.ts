@@ -22,3 +22,4 @@ export * from './StackedBars';
 export * from './ProgressTimeline';
 export * from './OutlineEditor';
 export * from './Wizard';
+export * from './TimeRangeSlider';

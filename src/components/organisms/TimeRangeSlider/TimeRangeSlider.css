@@ -1,0 +1,233 @@
+.juice-timerange {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--juice-font-sans);
+  font-variant-numeric: tabular-nums;
+  --juice-timerange-inset: 0.5rem;
+}
+
+.juice-timerange__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--juice-space-2);
+  margin-bottom: var(--juice-space-2);
+}
+
+.juice-timerange__readout {
+  margin-inline-start: auto;
+  font-size: var(--juice-text-sm);
+  font-weight: var(--juice-weight-semibold);
+  color: var(--juice-color-text);
+}
+
+.juice-timerange__readout--empty {
+  font-weight: var(--juice-weight-regular);
+  color: var(--juice-color-text-muted);
+}
+
+.juice-timerange__clear {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-subtle);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.juice-timerange__clear:hover {
+  color: var(--juice-color-text);
+}
+
+.juice-timerange__clear:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--juice-radius-sm);
+}
+
+/* Both tracks and their tick rows share the same inset, so times line up
+   and handles at the ends stay inside the component. */
+.juice-timerange__strip,
+.juice-timerange__lens,
+.juice-timerange__ticks,
+.juice-timerange__labels {
+  position: relative;
+  margin-inline: var(--juice-timerange-inset);
+}
+
+.juice-timerange__strip,
+.juice-timerange__lens {
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+/* ── Day strip ─────────────────────────────────────────────── */
+.juice-timerange__strip {
+  height: 1rem;
+}
+
+.juice-timerange__rail {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 0.375rem;
+  transform: translateY(-50%);
+  border-radius: var(--juice-radius-full);
+  background-color: var(--juice-color-bg-muted);
+}
+
+/* The part of the day the lens is showing. */
+.juice-timerange__window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 1px solid var(--juice-color-border-strong);
+  border-radius: var(--juice-radius-sm);
+}
+
+.juice-timerange__band {
+  position: absolute;
+  top: 50%;
+  height: 0.375rem;
+  min-width: 2px;
+  transform: translateY(-50%);
+  border-radius: var(--juice-radius-full);
+  background-color: var(--juice-color-brand);
+}
+
+.juice-timerange__mark {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 0.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background-color: var(--juice-color-brand);
+}
+
+/* ── Ticks ─────────────────────────────────────────────────── */
+.juice-timerange__ticks {
+  height: 1.25rem;
+}
+
+.juice-timerange__ticks--strip {
+  margin-bottom: var(--juice-space-2);
+}
+
+.juice-timerange__tick {
+  position: absolute;
+  top: 0.125rem;
+  transform: translateX(-50%);
+  font-size: var(--juice-text-xs);
+  color: var(--juice-color-text-muted);
+  white-space: nowrap;
+}
+
+/* ── Lens ──────────────────────────────────────────────────── */
+.juice-timerange__labels {
+  height: 1.25rem;
+}
+
+/* Labels sit beside their handle: before it, after it, or centered over the
+   band (see handleLabels). */
+.juice-timerange__label {
+  position: absolute;
+  bottom: 0.125rem;
+  font-size: var(--juice-text-xs);
+  font-weight: var(--juice-weight-semibold);
+  color: var(--juice-color-text);
+  white-space: nowrap;
+}
+
+.juice-timerange__label--before {
+  transform: translateX(calc(-100% - 0.5rem));
+}
+
+.juice-timerange__label--after {
+  transform: translateX(0.5rem);
+}
+
+.juice-timerange__label--center {
+  transform: translateX(-50%);
+}
+
+.juice-timerange__lens {
+  height: 2.5rem;
+  border-radius: var(--juice-radius-md);
+  background-color: var(--juice-color-bg-muted);
+}
+
+.juice-timerange__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.juice-timerange__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--juice-color-border);
+}
+
+.juice-timerange__lens .juice-timerange__band {
+  top: 0.25rem;
+  bottom: 0.25rem;
+  height: auto;
+  transform: none;
+  border-radius: var(--juice-radius-sm);
+  background-color: var(--juice-color-brand-subtle);
+  border: 1px solid var(--juice-color-brand);
+  cursor: grab;
+}
+
+.juice-timerange__handle {
+  position: absolute;
+  top: 50%;
+  width: 0.75rem;
+  height: 2rem;
+  transform: translate(-50%, -50%);
+  border-radius: var(--juice-radius-full);
+  background-color: var(--juice-color-surface-raised);
+  border: 2px solid var(--juice-color-brand);
+  box-shadow: var(--juice-shadow-sm);
+  cursor: ew-resize;
+  transition: transform var(--juice-duration-fast) var(--juice-easing-standard);
+}
+
+.juice-timerange__handle:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.juice-timerange__handle:active {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Not placed yet: a faint ring at the edge that still takes keyboard focus. */
+.juice-timerange__handle--unset {
+  border-color: var(--juice-color-border-strong);
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.juice-timerange__handle--start.juice-timerange__handle--unset {
+  left: 0;
+}
+
+.juice-timerange__handle--end.juice-timerange__handle--unset {
+  left: 100%;
+}
+
+.juice-timerange--disabled {
+  opacity: 0.5;
+}
+
+.juice-timerange--disabled .juice-timerange__strip,
+.juice-timerange--disabled .juice-timerange__lens {
+  cursor: not-allowed;
+}
