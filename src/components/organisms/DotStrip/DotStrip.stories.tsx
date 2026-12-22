@@ -85,3 +85,8 @@ export const Routines: Story = {
     })),
   },
 };
+
+/** `fill` spreads the same dots across the whole container, for a strip in a full-width card. */
+export const Fill: Story = {
+  args: { ...Routines.args, fill: true },
+};

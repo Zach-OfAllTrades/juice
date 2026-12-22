@@ -15,6 +15,16 @@
   min-width: 100%;
 }
 
+/* With `fill`, the dots column takes the spare width instead of the grid
+   hugging its content. */
+.juice-dotstrip--fill .juice-dotstrip-grid {
+  width: auto;
+}
+
+.juice-dotstrip-columns {
+  min-width: 0;
+}
+
 .juice-dotstrip svg {
   display: block;
   overflow: visible;
