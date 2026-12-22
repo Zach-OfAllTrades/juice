@@ -130,4 +130,14 @@ describe('TimeRangeSlider', () => {
     await user.click(screen.getByRole('button', { name: 'Clear' }));
     expect(onChange).toHaveBeenLastCalledWith({ start: null, end: null });
   });
+
+  it('reads the end ticks inward so their text stays inside', () => {
+    const { container } = render(<Controlled />);
+    const strip = container.querySelectorAll(
+      '.juice-timerange__ticks--strip .juice-timerange__tick'
+    );
+    expect(strip[0]).toHaveClass('juice-timerange__tick--first');
+    expect(strip[0]).toHaveTextContent('04:00');
+    expect(strip[strip.length - 1]).not.toHaveClass('juice-timerange__tick--last'); // 20:00, short of 21:00
+  });
 });

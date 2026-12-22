@@ -126,6 +126,14 @@
   white-space: nowrap;
 }
 
+.juice-timerange__tick--first {
+  transform: none;
+}
+
+.juice-timerange__tick--last {
+  transform: translateX(-100%);
+}
+
 /* ── Lens ──────────────────────────────────────────────────── */
 .juice-timerange__labels {
   height: 1.25rem;
