@@ -143,3 +143,88 @@
   gap: var(--juice-space-3);
   margin-top: var(--juice-space-4);
 }
+
+/* ── Panel over the drawer ──────────────────────────────────── */
+/* Covers the drawer content (its containing block) and slides in from the
+   drawer's own side. */
+.juice-drawer-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--juice-space-6);
+  background-color: var(--juice-color-surface-raised);
+  outline: none;
+  transform: translateX(0);
+  transition: transform var(--juice-duration-base) var(--juice-easing-decelerate), display
+    var(--juice-duration-base) var(--juice-easing-decelerate);
+  transition-behavior: allow-discrete;
+
+  @starting-style {
+    transform: translateX(100%);
+  }
+}
+
+.juice-drawer-panel[data-state="closed"] {
+  transform: translateX(100%);
+}
+
+.juice-drawer-content--left .juice-drawer-panel {
+  @starting-style {
+    transform: translateX(-100%);
+  }
+}
+
+.juice-drawer-content--left .juice-drawer-panel[data-state="closed"] {
+  transform: translateX(-100%);
+}
+
+.juice-drawer-content--bottom .juice-drawer-panel {
+  border-radius: inherit;
+  padding-top: var(--juice-space-3);
+
+  @starting-style {
+    transform: translateY(100%);
+  }
+}
+
+.juice-drawer-content--bottom .juice-drawer-panel[data-state="closed"] {
+  transform: translateY(100%);
+}
+
+.juice-drawer-panel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--juice-space-2);
+}
+
+.juice-drawer-panel-header .juice-drawer-header {
+  flex: 1;
+  min-width: 0;
+}
+
+.juice-drawer-panel-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: calc(var(--juice-space-2) * -1);
+  border: none;
+  border-radius: var(--juice-radius-md);
+  background: none;
+  color: var(--juice-color-text-subtle);
+  cursor: pointer;
+}
+
+.juice-drawer-panel-back:hover {
+  background-color: var(--juice-color-bg-muted);
+  color: var(--juice-color-text);
+}
+
+.juice-drawer-panel-back:focus-visible {
+  outline: 2px solid var(--juice-color-focus-ring);
+  outline-offset: 2px;
+}

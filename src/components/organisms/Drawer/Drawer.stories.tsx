@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useState } from 'react';
 import { Button } from '../../atoms/Button';
 import { Input } from '../../atoms/Input';
 import { InputStack } from '../../molecules/InputStack';
-import { Drawer } from './Drawer';
+import { Drawer, DrawerPanel } from './Drawer';
 
 const meta = {
   title: 'Organisms/Drawer',
@@ -67,4 +68,71 @@ export const RightSlideOver: Story = {
       </InputStack>
     </Drawer>
   ),
+};
+
+function PanelDemo(args: Story['args']) {
+  const [editing, setEditing] = useState(false);
+  const [city, setCity] = useState('Lisbon');
+  const [draft, setDraft] = useState(city);
+  return (
+    <Drawer
+      {...args}
+      trigger={<Button variant="secondary">Open Profile</Button>}
+      footer={
+        <Drawer.Close asChild>
+          <Button variant="primary">Close</Button>
+        </Drawer.Close>
+      }
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span>City: {city}</span>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            setDraft(city);
+            setEditing(true);
+          }}
+        >
+          Edit
+        </Button>
+      </div>
+      <DrawerPanel
+        open={editing}
+        onOpenChange={setEditing}
+        title="Edit location"
+        description="Changes apply when you press Done."
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setEditing(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                setCity(draft);
+                setEditing(false);
+              }}
+            >
+              Done
+            </Button>
+          </>
+        }
+      >
+        <InputStack>
+          <Input label="City" value={draft} onChange={(e) => setDraft(e.target.value)} />
+        </InputStack>
+      </DrawerPanel>
+    </Drawer>
+  );
+}
+
+/** A summary with an Edit button; editing slides a `DrawerPanel` over the drawer. Escape closes the panel first. */
+export const WithPanel: Story = {
+  args: {
+    side: 'right',
+    title: 'Profile',
+    description: 'A summary of your details.',
+  },
+  render: (args) => <PanelDemo {...args} />,
 };
