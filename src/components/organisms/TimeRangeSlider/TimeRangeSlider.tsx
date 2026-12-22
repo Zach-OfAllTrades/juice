@@ -61,6 +61,13 @@ function handleLabels(
   ];
 }
 
+/** A tick at either end of a track reads inward, so its text stays inside the slider. */
+function tickClass(at: number): string {
+  if (at < 4) return 'juice-timerange__tick juice-timerange__tick--first';
+  if (at > 96) return 'juice-timerange__tick juice-timerange__tick--last';
+  return 'juice-timerange__tick';
+}
+
 export interface TimeRangeSliderProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   value: TimeRange;
@@ -368,7 +375,7 @@ export function TimeRangeSlider({
         {ticksFor(range, 6).map((t) => (
           <span
             key={t}
-            className="juice-timerange__tick"
+            className={tickClass(percentOf(t, range))}
             style={{ left: `${percentOf(t, range)}%` }}
           >
             {formatTime(t)}
@@ -405,7 +412,7 @@ export function TimeRangeSlider({
         {ticksFor(lensWin, 6).map((t) => (
           <span
             key={t}
-            className="juice-timerange__tick"
+            className={tickClass(percentOf(t, lensWin))}
             style={{ left: `${percentOf(t, lensWin)}%` }}
           >
             {formatTime(t)}
