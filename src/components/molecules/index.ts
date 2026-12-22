@@ -8,3 +8,4 @@ export * from './EmptyState';
 export * from './StatGrid';
 export * from './ChartTooltip';
 export * from './Legend';
+export * from './DurationSlider';
