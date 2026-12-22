@@ -144,7 +144,6 @@ export function DurationSlider({
           {value === null ? placeholder : formatValue(value)}
         </span>
       </div>
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer shortcut for the slider thumb below, which carries the role and keyboard handling */}
       <div
         ref={track}
         className="juice-duration__track"
