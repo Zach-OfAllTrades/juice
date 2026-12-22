@@ -63,4 +63,22 @@ describe('DotStrip', () => {
     expect(onCellClick).toHaveBeenCalledTimes(2);
     expect(onCellClick).toHaveBeenCalledWith(rows[0], 2);
   });
+
+  it('keeps cellSize columns by default, and stretches them to the container with fill', () => {
+    const dotX = (container: HTMLElement) =>
+      [...container.querySelectorAll('.juice-dotstrip-dot circle:first-child')].map((c) =>
+        Number(c.getAttribute('cx'))
+      );
+
+    const plain = render(<DotStrip ariaLabel="Routines" rows={rows} cellSize={20} />);
+    expect(dotX(plain.container)).toEqual([10, 50, 70]);
+    plain.unmount();
+
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(400);
+    const filled = render(<DotStrip ariaLabel="Routines" rows={rows} cellSize={20} fill />);
+    // 4 columns across 400px: 100px each, dots in the middle of theirs.
+    expect(dotX(filled.container)).toEqual([50, 250, 350]);
+    expect(filled.container.querySelector('.juice-dotstrip')).toHaveClass('juice-dotstrip--fill');
+    width.mockRestore();
+  });
 });

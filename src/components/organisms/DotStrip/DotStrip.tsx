@@ -1,5 +1,6 @@
-import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react';
+import { type HTMLAttributes, type KeyboardEvent, type ReactNode, useRef } from 'react';
 import { ChartTooltip, useChartHover } from '../../molecules/ChartTooltip';
+import { useFrameWidth } from '../../molecules/ChartTooltip/useFrameWidth';
 import './DotStrip.css';
 
 /**
@@ -34,8 +35,13 @@ export interface DotStripProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   columnLabels?: { column: number; label: string }[];
   /** Column to shade, e.g. today */
   highlightColumn?: number;
-  /** Width of one column in px (default 17) */
+  /** Width of one column in px (default 17). With `fill`, the narrowest a column gets. */
   cellSize?: number;
+  /**
+   * Widen the columns so the dots span the container, instead of keeping `cellSize` and
+   * leaving the rest of the row empty. The dots stay the same size; only the spacing grows.
+   */
+  fill?: boolean;
   /** Makes dots buttons (click, Enter or Space), e.g. to open the occurrence */
   onCellClick?: (row: DotStripRow, column: number) => void;
   /** Accessible name for the whole chart */
@@ -71,6 +77,7 @@ export function DotStrip({
   columnLabels = [],
   highlightColumn,
   cellSize = 17,
+  fill = false,
   onCellClick,
   ariaLabel,
   className = '',
@@ -80,16 +87,20 @@ export function DotStrip({
     getKey: (h) => `${h.row.id}:${h.col}`,
   });
   const columns = Math.max(0, ...rows.map((r) => r.cells.length));
-  const width = columns * cellSize;
-  const cx = (col: number) => col * cellSize + cellSize / 2;
+  const minWidth = columns * cellSize;
+  const dotsRef = useRef<HTMLDivElement>(null);
+  const measured = useFrameWidth(dotsRef, minWidth, minWidth);
+  const width = fill && columns > 0 ? measured : minWidth;
+  const step = columns > 0 ? width / columns : cellSize;
+  const cx = (col: number) => col * step + step / 2;
 
   const guides = (height: number) => (
     <>
       {highlightColumn !== undefined && (
         <rect
           className="juice-dotstrip-highlight"
-          x={highlightColumn * cellSize}
-          width={cellSize}
+          x={highlightColumn * step}
+          width={step}
           height={height}
         />
       )}
@@ -97,8 +108,8 @@ export function DotStrip({
         <line
           key={c.column}
           className="juice-dotstrip-divider"
-          x1={c.column * cellSize}
-          x2={c.column * cellSize}
+          x1={c.column * step}
+          x2={c.column * step}
           y1={0}
           y2={height}
         />
@@ -116,6 +127,7 @@ export function DotStrip({
         frameProps.className,
         'juice-dotstrip',
         onCellClick && 'juice-dotstrip--clickable',
+        fill && 'juice-dotstrip--fill',
         className,
       ]
         .filter(Boolean)
@@ -124,16 +136,21 @@ export function DotStrip({
     >
       <div
         className="juice-dotstrip-grid"
-        style={{ gridTemplateColumns: `minmax(0, max-content) ${width}px auto auto` }}
+        style={{
+          gridTemplateColumns: `minmax(0, max-content) ${fill ? `minmax(${minWidth}px, 1fr)` : `${minWidth}px`} auto auto`,
+        }}
       >
         <span />
-        <svg width={width} height={18} aria-hidden="true" className="juice-dotstrip-header">
-          {columnLabels.map((c) => (
-            <text key={c.column} x={c.column * cellSize + 3} y={12}>
-              {c.label}
-            </text>
-          ))}
-        </svg>
+        {/* Measured for `fill`: it's as wide as the dots column. */}
+        <div ref={dotsRef} className="juice-dotstrip-columns">
+          <svg width={width} height={18} aria-hidden="true" className="juice-dotstrip-header">
+            {columnLabels.map((c) => (
+              <text key={c.column} x={c.column * step + 3} y={12}>
+                {c.label}
+              </text>
+            ))}
+          </svg>
+        </div>
         <span />
         <span />
 
@@ -165,7 +182,7 @@ export function DotStrip({
                         className="juice-dotstrip-hit"
                         cx={cx(col)}
                         cy={ROW_HEIGHT / 2}
-                        r={cellSize / 2}
+                        r={step / 2}
                         aria-label={cell.label}
                         {...handlers}
                         role={onCellClick ? 'button' : 'img'}
